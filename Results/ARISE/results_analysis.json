@@ -107,6 +107,33 @@
       "color": "#6366f1",
       "tag": "ASTRA v1 Dynamic Silhouette (NEW SOTA)",
       "description": "ASTRA v1 with per-epoch silhouette score tracking and early stopping selection \u2014 Achieves record-breaking 0.3885 mean ARI & 0.4999 mean NMI across all 6 benchmark datasets"
+    },
+    {
+      "id": "v13_astra_v1_dec",
+      "name": "ASTRA v1 DEC (400 ep)",
+      "tool": "kmeans",
+      "epochs": 400,
+      "color": "#f97316",
+      "tag": "DEC Baseline",
+      "description": "ASTRA v1 two-stage architecture with Spatial Potts DEC (400 epochs baseline \u2014 best checkpoint captured from Stage 1 pre-train before tuning)"
+    },
+    {
+      "id": "v14_astra_v1_tuning_dec",
+      "name": "ASTRA v1 DEC (Calibrated Tuning)",
+      "tool": "kmeans",
+      "epochs": 400,
+      "color": "#10b981",
+      "tag": "ASTRA v1 Calibrated DEC (SOTA #1)",
+      "description": "ASTRA v1 with calibrated spatial Potts DEC (bridge weight restoration, periodic target freezing, tuned lr=1e-4) \u2014 Achieves SOTA record 0.3953 mean ARI & 0.2533 mean Silhouette across all 6 datasets"
+    },
+    {
+      "id": "v15_astra_v1_tuning_dec_250ep",
+      "name": "ASTRA v1 DEC (250 Train Ep)",
+      "tool": "kmeans",
+      "epochs": 500,
+      "color": "#d946ef",
+      "tag": "DEC 250 Train Ep (SOTA Silhouette)",
+      "description": "ASTRA v1 Calibrated DEC with 250 Stage 2 training epochs (500 total epochs) \u2014 Achieves all-time record mean Silhouette of 0.2829 across all 6 datasets (up to 0.4322 on Lymph Node A1) and 0.3881 mean ARI"
     }
   ],
   "datasets": [
@@ -9119,6 +9146,1446 @@
         1234,
         2024
       ]
+    },
+    {
+      "version_id": "v13_astra_v1_dec",
+      "version_name": "ASTRA v1 DEC (400 ep)",
+      "tool": "kmeans",
+      "epochs": 122,
+      "dataset": "10x_human_lymph_node_A1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.3201,
+          "std": 0.0174,
+          "min": 0.3001,
+          "max": 0.3313,
+          "values": [
+            0.3313,
+            0.3289,
+            0.3001
+          ]
+        },
+        "NMI": {
+          "mean": 0.4078,
+          "std": 0.0111,
+          "min": 0.3957,
+          "max": 0.4175,
+          "values": [
+            0.4175,
+            0.4103,
+            0.3957
+          ]
+        },
+        "AMI": {
+          "mean": 0.4028,
+          "std": 0.0111,
+          "min": 0.3907,
+          "max": 0.4125,
+          "values": [
+            0.4125,
+            0.4053,
+            0.3907
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.2459,
+          "std": 0.018,
+          "min": 0.2256,
+          "max": 0.2596,
+          "values": [
+            0.2527,
+            0.2596,
+            0.2256
+          ]
+        },
+        "CHI": {
+          "mean": 888.0443,
+          "std": 118.3541,
+          "min": 788.9936,
+          "max": 1019.1135,
+          "values": [
+            856.0258,
+            1019.1135,
+            788.9936
+          ]
+        },
+        "DBI": {
+          "mean": 1.2755,
+          "std": 0.0658,
+          "min": 1.2293,
+          "max": 1.3507,
+          "values": [
+            1.2464,
+            1.2293,
+            1.3507
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v13_astra_v1_dec",
+      "version_name": "ASTRA v1 DEC (400 ep)",
+      "tool": "kmeans",
+      "epochs": 100,
+      "dataset": "10x_human_lymph_node_D1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.2712,
+          "std": 0.007,
+          "min": 0.2641,
+          "max": 0.278,
+          "values": [
+            0.2641,
+            0.2714,
+            0.278
+          ]
+        },
+        "NMI": {
+          "mean": 0.3695,
+          "std": 0.0073,
+          "min": 0.3612,
+          "max": 0.3749,
+          "values": [
+            0.3612,
+            0.3724,
+            0.3749
+          ]
+        },
+        "AMI": {
+          "mean": 0.3645,
+          "std": 0.0073,
+          "min": 0.3562,
+          "max": 0.3699,
+          "values": [
+            0.3562,
+            0.3674,
+            0.3699
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.2115,
+          "std": 0.0028,
+          "min": 0.2084,
+          "max": 0.2139,
+          "values": [
+            0.2084,
+            0.2139,
+            0.2123
+          ]
+        },
+        "CHI": {
+          "mean": 788.4737,
+          "std": 21.1387,
+          "min": 764.3281,
+          "max": 803.6426,
+          "values": [
+            797.4503,
+            803.6426,
+            764.3281
+          ]
+        },
+        "DBI": {
+          "mean": 1.3271,
+          "std": 0.0274,
+          "min": 1.3077,
+          "max": 1.3584,
+          "values": [
+            1.3584,
+            1.3152,
+            1.3077
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v13_astra_v1_dec",
+      "version_name": "ASTRA v1 DEC (400 ep)",
+      "tool": "kmeans",
+      "epochs": 146,
+      "dataset": "Mouse_Brain_E11_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.4443,
+          "std": 0.0246,
+          "min": 0.4171,
+          "max": 0.465,
+          "values": [
+            0.465,
+            0.4508,
+            0.4171
+          ]
+        },
+        "NMI": {
+          "mean": 0.5557,
+          "std": 0.0216,
+          "min": 0.5307,
+          "max": 0.5694,
+          "values": [
+            0.5694,
+            0.567,
+            0.5307
+          ]
+        },
+        "AMI": {
+          "mean": 0.5507,
+          "std": 0.0216,
+          "min": 0.5257,
+          "max": 0.5644,
+          "values": [
+            0.5644,
+            0.562,
+            0.5257
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.1944,
+          "std": 0.0091,
+          "min": 0.1843,
+          "max": 0.202,
+          "values": [
+            0.1968,
+            0.202,
+            0.1843
+          ]
+        },
+        "CHI": {
+          "mean": 149.6564,
+          "std": 6.051,
+          "min": 142.8801,
+          "max": 154.5197,
+          "values": [
+            151.5694,
+            154.5197,
+            142.8801
+          ]
+        },
+        "DBI": {
+          "mean": 1.8755,
+          "std": 0.0135,
+          "min": 1.8662,
+          "max": 1.8911,
+          "values": [
+            1.8911,
+            1.8693,
+            1.8662
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v13_astra_v1_dec",
+      "version_name": "ASTRA v1 DEC (400 ep)",
+      "tool": "kmeans",
+      "epochs": 48,
+      "dataset": "Mouse_Brain_E13_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.2487,
+          "std": 0.0108,
+          "min": 0.2364,
+          "max": 0.2569,
+          "values": [
+            0.2527,
+            0.2364,
+            0.2569
+          ]
+        },
+        "NMI": {
+          "mean": 0.4547,
+          "std": 0.0116,
+          "min": 0.445,
+          "max": 0.4676,
+          "values": [
+            0.4516,
+            0.445,
+            0.4676
+          ]
+        },
+        "AMI": {
+          "mean": 0.4497,
+          "std": 0.0116,
+          "min": 0.44,
+          "max": 0.4626,
+          "values": [
+            0.4466,
+            0.44,
+            0.4626
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.1423,
+          "std": 0.0065,
+          "min": 0.1368,
+          "max": 0.1495,
+          "values": [
+            0.1495,
+            0.1368,
+            0.1406
+          ]
+        },
+        "CHI": {
+          "mean": 168.0968,
+          "std": 2.7501,
+          "min": 165.2386,
+          "max": 170.7243,
+          "values": [
+            170.7243,
+            165.2386,
+            168.3275
+          ]
+        },
+        "DBI": {
+          "mean": 1.8995,
+          "std": 0.0288,
+          "min": 1.8804,
+          "max": 1.9326,
+          "values": [
+            1.8804,
+            1.9326,
+            1.8855
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v13_astra_v1_dec",
+      "version_name": "ASTRA v1 DEC (400 ep)",
+      "tool": "kmeans",
+      "epochs": 94,
+      "dataset": "Mouse_Brain_E15_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.5709,
+          "std": 0.0288,
+          "min": 0.5381,
+          "max": 0.592,
+          "values": [
+            0.5381,
+            0.592,
+            0.5827
+          ]
+        },
+        "NMI": {
+          "mean": 0.5976,
+          "std": 0.0026,
+          "min": 0.5946,
+          "max": 0.5994,
+          "values": [
+            0.5994,
+            0.5987,
+            0.5946
+          ]
+        },
+        "AMI": {
+          "mean": 0.5926,
+          "std": 0.0026,
+          "min": 0.5896,
+          "max": 0.5944,
+          "values": [
+            0.5944,
+            0.5937,
+            0.5896
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.2171,
+          "std": 0.0062,
+          "min": 0.21,
+          "max": 0.221,
+          "values": [
+            0.221,
+            0.2205,
+            0.21
+          ]
+        },
+        "CHI": {
+          "mean": 247.9112,
+          "std": 34.3585,
+          "min": 225.5016,
+          "max": 287.4684,
+          "values": [
+            287.4684,
+            225.5016,
+            230.7634
+          ]
+        },
+        "DBI": {
+          "mean": 1.4223,
+          "std": 0.0663,
+          "min": 1.3482,
+          "max": 1.4763,
+          "values": [
+            1.3482,
+            1.4422,
+            1.4763
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v13_astra_v1_dec",
+      "version_name": "ASTRA v1 DEC (400 ep)",
+      "tool": "kmeans",
+      "epochs": 52,
+      "dataset": "Mouse_Brain_E18_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.4591,
+          "std": 0.0073,
+          "min": 0.4516,
+          "max": 0.4663,
+          "values": [
+            0.4663,
+            0.4592,
+            0.4516
+          ]
+        },
+        "NMI": {
+          "mean": 0.5964,
+          "std": 0.0089,
+          "min": 0.5897,
+          "max": 0.6065,
+          "values": [
+            0.5897,
+            0.6065,
+            0.5931
+          ]
+        },
+        "AMI": {
+          "mean": 0.5914,
+          "std": 0.0089,
+          "min": 0.5847,
+          "max": 0.6015,
+          "values": [
+            0.5847,
+            0.6015,
+            0.5881
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.1736,
+          "std": 0.0073,
+          "min": 0.1656,
+          "max": 0.1798,
+          "values": [
+            0.1753,
+            0.1656,
+            0.1798
+          ]
+        },
+        "CHI": {
+          "mean": 223.5897,
+          "std": 32.1781,
+          "min": 186.6376,
+          "max": 245.4325,
+          "values": [
+            238.6991,
+            186.6376,
+            245.4325
+          ]
+        },
+        "DBI": {
+          "mean": 1.8492,
+          "std": 0.1502,
+          "min": 1.7092,
+          "max": 2.0079,
+          "values": [
+            1.7092,
+            2.0079,
+            1.8306
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v14_astra_v1_tuning_dec",
+      "version_name": "ASTRA v1 DEC (Calibrated Tuning)",
+      "tool": "kmeans",
+      "epochs": 400,
+      "dataset": "10x_human_lymph_node_A1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.3384,
+          "std": 0.0049,
+          "min": 0.3329,
+          "max": 0.3422,
+          "values": [
+            0.3422,
+            0.3329,
+            0.3402
+          ]
+        },
+        "NMI": {
+          "mean": 0.412,
+          "std": 0.0036,
+          "min": 0.4079,
+          "max": 0.4144,
+          "values": [
+            0.4144,
+            0.4079,
+            0.4138
+          ]
+        },
+        "AMI": {
+          "mean": 0.407,
+          "std": 0.0036,
+          "min": 0.4029,
+          "max": 0.4094,
+          "values": [
+            0.4094,
+            0.4029,
+            0.4088
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.367,
+          "std": 0.0031,
+          "min": 0.3651,
+          "max": 0.3706,
+          "values": [
+            0.3706,
+            0.3651,
+            0.3653
+          ]
+        },
+        "CHI": {
+          "mean": 2107.5826,
+          "std": 54.3169,
+          "min": 2046.7748,
+          "max": 2151.2957,
+          "values": [
+            2151.2957,
+            2046.7748,
+            2124.6775
+          ]
+        },
+        "DBI": {
+          "mean": 0.8791,
+          "std": 0.017,
+          "min": 0.8595,
+          "max": 0.8904,
+          "values": [
+            0.8904,
+            0.8872,
+            0.8595
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v14_astra_v1_tuning_dec",
+      "version_name": "ASTRA v1 DEC (Calibrated Tuning)",
+      "tool": "kmeans",
+      "epochs": 400,
+      "dataset": "10x_human_lymph_node_D1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.2681,
+          "std": 0.0129,
+          "min": 0.2551,
+          "max": 0.281,
+          "values": [
+            0.281,
+            0.2683,
+            0.2551
+          ]
+        },
+        "NMI": {
+          "mean": 0.3656,
+          "std": 0.0103,
+          "min": 0.3536,
+          "max": 0.3722,
+          "values": [
+            0.3708,
+            0.3722,
+            0.3536
+          ]
+        },
+        "AMI": {
+          "mean": 0.3606,
+          "std": 0.0103,
+          "min": 0.3486,
+          "max": 0.3672,
+          "values": [
+            0.3658,
+            0.3672,
+            0.3486
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.2802,
+          "std": 0.0075,
+          "min": 0.2736,
+          "max": 0.2883,
+          "values": [
+            0.2736,
+            0.2883,
+            0.2786
+          ]
+        },
+        "CHI": {
+          "mean": 1522.5322,
+          "std": 151.1053,
+          "min": 1370.9071,
+          "max": 1673.1122,
+          "values": [
+            1370.9071,
+            1523.5774,
+            1673.1122
+          ]
+        },
+        "DBI": {
+          "mean": 1.1034,
+          "std": 0.0608,
+          "min": 1.0625,
+          "max": 1.1732,
+          "values": [
+            1.1732,
+            1.0745,
+            1.0625
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v14_astra_v1_tuning_dec",
+      "version_name": "ASTRA v1 DEC (Calibrated Tuning)",
+      "tool": "kmeans",
+      "epochs": 400,
+      "dataset": "Mouse_Brain_E11_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.4365,
+          "std": 0.0302,
+          "min": 0.418,
+          "max": 0.4713,
+          "values": [
+            0.4202,
+            0.4713,
+            0.418
+          ]
+        },
+        "NMI": {
+          "mean": 0.5665,
+          "std": 0.0325,
+          "min": 0.5299,
+          "max": 0.592,
+          "values": [
+            0.5299,
+            0.592,
+            0.5775
+          ]
+        },
+        "AMI": {
+          "mean": 0.5615,
+          "std": 0.0325,
+          "min": 0.5249,
+          "max": 0.587,
+          "values": [
+            0.5249,
+            0.587,
+            0.5725
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.2266,
+          "std": 0.0088,
+          "min": 0.2197,
+          "max": 0.2366,
+          "values": [
+            0.2236,
+            0.2366,
+            0.2197
+          ]
+        },
+        "CHI": {
+          "mean": 198.2952,
+          "std": 16.5352,
+          "min": 179.552,
+          "max": 210.8186,
+          "values": [
+            179.552,
+            204.515,
+            210.8186
+          ]
+        },
+        "DBI": {
+          "mean": 1.7353,
+          "std": 0.0737,
+          "min": 1.6504,
+          "max": 1.7833,
+          "values": [
+            1.6504,
+            1.7833,
+            1.7722
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v14_astra_v1_tuning_dec",
+      "version_name": "ASTRA v1 DEC (Calibrated Tuning)",
+      "tool": "kmeans",
+      "epochs": 400,
+      "dataset": "Mouse_Brain_E13_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.2625,
+          "std": 0.007,
+          "min": 0.2544,
+          "max": 0.2669,
+          "values": [
+            0.2661,
+            0.2669,
+            0.2544
+          ]
+        },
+        "NMI": {
+          "mean": 0.4674,
+          "std": 0.009,
+          "min": 0.4615,
+          "max": 0.4777,
+          "values": [
+            0.4615,
+            0.4777,
+            0.4629
+          ]
+        },
+        "AMI": {
+          "mean": 0.4624,
+          "std": 0.009,
+          "min": 0.4565,
+          "max": 0.4727,
+          "values": [
+            0.4565,
+            0.4727,
+            0.4579
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.1698,
+          "std": 0.0121,
+          "min": 0.1598,
+          "max": 0.1832,
+          "values": [
+            0.1832,
+            0.1598,
+            0.1663
+          ]
+        },
+        "CHI": {
+          "mean": 234.0936,
+          "std": 23.0055,
+          "min": 207.5704,
+          "max": 248.6352,
+          "values": [
+            246.0753,
+            207.5704,
+            248.6352
+          ]
+        },
+        "DBI": {
+          "mean": 1.67,
+          "std": 0.0462,
+          "min": 1.6274,
+          "max": 1.7191,
+          "values": [
+            1.6274,
+            1.6634,
+            1.7191
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v14_astra_v1_tuning_dec",
+      "version_name": "ASTRA v1 DEC (Calibrated Tuning)",
+      "tool": "kmeans",
+      "epochs": 393,
+      "dataset": "Mouse_Brain_E15_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.5923,
+          "std": 0.0302,
+          "min": 0.5575,
+          "max": 0.6125,
+          "values": [
+            0.5575,
+            0.6125,
+            0.6069
+          ]
+        },
+        "NMI": {
+          "mean": 0.6016,
+          "std": 0.025,
+          "min": 0.5728,
+          "max": 0.6167,
+          "values": [
+            0.5728,
+            0.6154,
+            0.6167
+          ]
+        },
+        "AMI": {
+          "mean": 0.5966,
+          "std": 0.025,
+          "min": 0.5678,
+          "max": 0.6117,
+          "values": [
+            0.5678,
+            0.6104,
+            0.6117
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.2626,
+          "std": 0.0045,
+          "min": 0.2578,
+          "max": 0.2668,
+          "values": [
+            0.2578,
+            0.2668,
+            0.263
+          ]
+        },
+        "CHI": {
+          "mean": 363.478,
+          "std": 33.0749,
+          "min": 341.2784,
+          "max": 401.4912,
+          "values": [
+            401.4912,
+            347.6645,
+            341.2784
+          ]
+        },
+        "DBI": {
+          "mean": 1.2672,
+          "std": 0.0478,
+          "min": 1.225,
+          "max": 1.3191,
+          "values": [
+            1.3191,
+            1.225,
+            1.2575
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v14_astra_v1_tuning_dec",
+      "version_name": "ASTRA v1 DEC (Calibrated Tuning)",
+      "tool": "kmeans",
+      "epochs": 398,
+      "dataset": "Mouse_Brain_E18_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.4742,
+          "std": 0.0354,
+          "min": 0.4354,
+          "max": 0.5048,
+          "values": [
+            0.4824,
+            0.5048,
+            0.4354
+          ]
+        },
+        "NMI": {
+          "mean": 0.5993,
+          "std": 0.0039,
+          "min": 0.5948,
+          "max": 0.6019,
+          "values": [
+            0.6012,
+            0.6019,
+            0.5948
+          ]
+        },
+        "AMI": {
+          "mean": 0.5943,
+          "std": 0.0039,
+          "min": 0.5898,
+          "max": 0.5969,
+          "values": [
+            0.5962,
+            0.5969,
+            0.5898
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.2134,
+          "std": 0.0026,
+          "min": 0.2105,
+          "max": 0.2157,
+          "values": [
+            0.2105,
+            0.2157,
+            0.214
+          ]
+        },
+        "CHI": {
+          "mean": 347.7134,
+          "std": 3.3906,
+          "min": 343.8916,
+          "max": 350.36,
+          "values": [
+            348.8885,
+            350.36,
+            343.8916
+          ]
+        },
+        "DBI": {
+          "mean": 1.5521,
+          "std": 0.0744,
+          "min": 1.4948,
+          "max": 1.6362,
+          "values": [
+            1.5254,
+            1.4948,
+            1.6362
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v15_astra_v1_tuning_dec_250ep",
+      "version_name": "ASTRA v1 DEC (250 Train Ep)",
+      "tool": "kmeans",
+      "epochs": 500,
+      "dataset": "10x_human_lymph_node_A1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.3346,
+          "std": 0.0047,
+          "min": 0.3312,
+          "max": 0.34,
+          "values": [
+            0.34,
+            0.3312,
+            0.3326
+          ]
+        },
+        "NMI": {
+          "mean": 0.4092,
+          "std": 0.0009,
+          "min": 0.4082,
+          "max": 0.41,
+          "values": [
+            0.41,
+            0.4093,
+            0.4082
+          ]
+        },
+        "AMI": {
+          "mean": 0.4042,
+          "std": 0.0009,
+          "min": 0.4032,
+          "max": 0.405,
+          "values": [
+            0.405,
+            0.4043,
+            0.4032
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.4245,
+          "std": 0.0078,
+          "min": 0.4167,
+          "max": 0.4322,
+          "values": [
+            0.4248,
+            0.4167,
+            0.4322
+          ]
+        },
+        "CHI": {
+          "mean": 2619.0968,
+          "std": 68.2609,
+          "min": 2567.8696,
+          "max": 2696.5889,
+          "values": [
+            2592.8318,
+            2567.8696,
+            2696.5889
+          ]
+        },
+        "DBI": {
+          "mean": 0.7823,
+          "std": 0.0055,
+          "min": 0.7768,
+          "max": 0.7879,
+          "values": [
+            0.7823,
+            0.7879,
+            0.7768
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v15_astra_v1_tuning_dec_250ep",
+      "version_name": "ASTRA v1 DEC (250 Train Ep)",
+      "tool": "kmeans",
+      "epochs": 500,
+      "dataset": "10x_human_lymph_node_D1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.2699,
+          "std": 0.009,
+          "min": 0.2616,
+          "max": 0.2795,
+          "values": [
+            0.2795,
+            0.2685,
+            0.2616
+          ]
+        },
+        "NMI": {
+          "mean": 0.3715,
+          "std": 0.0109,
+          "min": 0.359,
+          "max": 0.3789,
+          "values": [
+            0.3789,
+            0.3767,
+            0.359
+          ]
+        },
+        "AMI": {
+          "mean": 0.3665,
+          "std": 0.0109,
+          "min": 0.354,
+          "max": 0.3739,
+          "values": [
+            0.3739,
+            0.3717,
+            0.354
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.3217,
+          "std": 0.0132,
+          "min": 0.3089,
+          "max": 0.3353,
+          "values": [
+            0.3089,
+            0.3353,
+            0.3208
+          ]
+        },
+        "CHI": {
+          "mean": 1850.2164,
+          "std": 140.9186,
+          "min": 1700.1708,
+          "max": 1979.7623,
+          "values": [
+            1700.1708,
+            1870.7162,
+            1979.7623
+          ]
+        },
+        "DBI": {
+          "mean": 1.0332,
+          "std": 0.0732,
+          "min": 0.9876,
+          "max": 1.1177,
+          "values": [
+            1.1177,
+            0.9945,
+            0.9876
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v15_astra_v1_tuning_dec_250ep",
+      "version_name": "ASTRA v1 DEC (250 Train Ep)",
+      "tool": "kmeans",
+      "epochs": 500,
+      "dataset": "Mouse_Brain_E11_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.4329,
+          "std": 0.0303,
+          "min": 0.4112,
+          "max": 0.4676,
+          "values": [
+            0.42,
+            0.4676,
+            0.4112
+          ]
+        },
+        "NMI": {
+          "mean": 0.5582,
+          "std": 0.0193,
+          "min": 0.536,
+          "max": 0.5711,
+          "values": [
+            0.536,
+            0.5675,
+            0.5711
+          ]
+        },
+        "AMI": {
+          "mean": 0.5532,
+          "std": 0.0193,
+          "min": 0.531,
+          "max": 0.5661,
+          "values": [
+            0.531,
+            0.5625,
+            0.5661
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.2349,
+          "std": 0.0075,
+          "min": 0.2263,
+          "max": 0.2395,
+          "values": [
+            0.2395,
+            0.2389,
+            0.2263
+          ]
+        },
+        "CHI": {
+          "mean": 217.5207,
+          "std": 18.5743,
+          "min": 204.3795,
+          "max": 238.7707,
+          "values": [
+            204.3795,
+            238.7707,
+            209.4119
+          ]
+        },
+        "DBI": {
+          "mean": 1.6772,
+          "std": 0.1457,
+          "min": 1.5111,
+          "max": 1.7839,
+          "values": [
+            1.5111,
+            1.7839,
+            1.7365
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v15_astra_v1_tuning_dec_250ep",
+      "version_name": "ASTRA v1 DEC (250 Train Ep)",
+      "tool": "kmeans",
+      "epochs": 500,
+      "dataset": "Mouse_Brain_E13_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.2646,
+          "std": 0.0012,
+          "min": 0.2634,
+          "max": 0.2658,
+          "values": [
+            0.2647,
+            0.2634,
+            0.2658
+          ]
+        },
+        "NMI": {
+          "mean": 0.4702,
+          "std": 0.0069,
+          "min": 0.4628,
+          "max": 0.4764,
+          "values": [
+            0.4628,
+            0.4715,
+            0.4764
+          ]
+        },
+        "AMI": {
+          "mean": 0.4652,
+          "std": 0.0069,
+          "min": 0.4578,
+          "max": 0.4714,
+          "values": [
+            0.4578,
+            0.4665,
+            0.4714
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.1989,
+          "std": 0.0133,
+          "min": 0.1863,
+          "max": 0.2128,
+          "values": [
+            0.2128,
+            0.1863,
+            0.1977
+          ]
+        },
+        "CHI": {
+          "mean": 306.3538,
+          "std": 32.7377,
+          "min": 268.5762,
+          "max": 326.4248,
+          "values": [
+            324.0603,
+            268.5762,
+            326.4248
+          ]
+        },
+        "DBI": {
+          "mean": 1.4636,
+          "std": 0.0292,
+          "min": 1.4372,
+          "max": 1.4949,
+          "values": [
+            1.4372,
+            1.4949,
+            1.4587
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v15_astra_v1_tuning_dec_250ep",
+      "version_name": "ASTRA v1 DEC (250 Train Ep)",
+      "tool": "kmeans",
+      "epochs": 500,
+      "dataset": "Mouse_Brain_E15_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.5605,
+          "std": 0.0735,
+          "min": 0.4764,
+          "max": 0.6122,
+          "values": [
+            0.593,
+            0.6122,
+            0.4764
+          ]
+        },
+        "NMI": {
+          "mean": 0.6028,
+          "std": 0.0198,
+          "min": 0.58,
+          "max": 0.615,
+          "values": [
+            0.6134,
+            0.615,
+            0.58
+          ]
+        },
+        "AMI": {
+          "mean": 0.5978,
+          "std": 0.0198,
+          "min": 0.575,
+          "max": 0.61,
+          "values": [
+            0.6084,
+            0.61,
+            0.575
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.2749,
+          "std": 0.0183,
+          "min": 0.2636,
+          "max": 0.2961,
+          "values": [
+            0.265,
+            0.2961,
+            0.2636
+          ]
+        },
+        "CHI": {
+          "mean": 487.1601,
+          "std": 91.8851,
+          "min": 431.4288,
+          "max": 593.214,
+          "values": [
+            431.4288,
+            436.8376,
+            593.214
+          ]
+        },
+        "DBI": {
+          "mean": 1.1493,
+          "std": 0.0466,
+          "min": 1.097,
+          "max": 1.1864,
+          "values": [
+            1.1645,
+            1.097,
+            1.1864
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
+    },
+    {
+      "version_id": "v15_astra_v1_tuning_dec_250ep",
+      "version_name": "ASTRA v1 DEC (250 Train Ep)",
+      "tool": "kmeans",
+      "epochs": 494,
+      "dataset": "Mouse_Brain_E18_S1",
+      "metrics": {
+        "ARI": {
+          "mean": 0.4659,
+          "std": 0.029,
+          "min": 0.4329,
+          "max": 0.4871,
+          "values": [
+            0.4778,
+            0.4871,
+            0.4329
+          ]
+        },
+        "NMI": {
+          "mean": 0.6003,
+          "std": 0.0067,
+          "min": 0.5927,
+          "max": 0.6053,
+          "values": [
+            0.6053,
+            0.6029,
+            0.5927
+          ]
+        },
+        "AMI": {
+          "mean": 0.5953,
+          "std": 0.0067,
+          "min": 0.5877,
+          "max": 0.6003,
+          "values": [
+            0.6003,
+            0.5979,
+            0.5877
+          ]
+        },
+        "Silhouette": {
+          "mean": 0.2423,
+          "std": 0.0029,
+          "min": 0.2405,
+          "max": 0.2457,
+          "values": [
+            0.2409,
+            0.2457,
+            0.2405
+          ]
+        },
+        "CHI": {
+          "mean": 463.4722,
+          "std": 9.5986,
+          "min": 452.3904,
+          "max": 469.1832,
+          "values": [
+            468.843,
+            469.1832,
+            452.3904
+          ]
+        },
+        "DBI": {
+          "mean": 1.3848,
+          "std": 0.0895,
+          "min": 1.3209,
+          "max": 1.487,
+          "values": [
+            1.3463,
+            1.3209,
+            1.487
+          ]
+        }
+      },
+      "seeds": [
+        42,
+        1234,
+        2024
+      ]
     }
   ],
   "version_summaries": {
@@ -17257,7 +18724,1348 @@
           "std": 0.2966
         }
       }
+    },
+    "v13_astra_v1_dec": {
+      "meta": {
+        "id": "v13_astra_v1_dec",
+        "name": "ASTRA v1 DEC (400 ep)",
+        "tool": "kmeans",
+        "epochs": 400,
+        "color": "#f97316",
+        "tag": "DEC Baseline",
+        "description": "ASTRA v1 two-stage architecture with Spatial Potts DEC (400 epochs baseline \u2014 best checkpoint captured from Stage 1 pre-train before tuning)"
+      },
+      "by_dataset": {
+        "10x_human_lymph_node_A1": {
+          "ARI": {
+            "mean": 0.3201,
+            "std": 0.0174,
+            "min": 0.3001,
+            "max": 0.3313,
+            "values": [
+              0.3313,
+              0.3289,
+              0.3001
+            ]
+          },
+          "NMI": {
+            "mean": 0.4078,
+            "std": 0.0111,
+            "min": 0.3957,
+            "max": 0.4175,
+            "values": [
+              0.4175,
+              0.4103,
+              0.3957
+            ]
+          },
+          "AMI": {
+            "mean": 0.4028,
+            "std": 0.0111,
+            "min": 0.3907,
+            "max": 0.4125,
+            "values": [
+              0.4125,
+              0.4053,
+              0.3907
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.2459,
+            "std": 0.018,
+            "min": 0.2256,
+            "max": 0.2596,
+            "values": [
+              0.2527,
+              0.2596,
+              0.2256
+            ]
+          },
+          "CHI": {
+            "mean": 888.0443,
+            "std": 118.3541,
+            "min": 788.9936,
+            "max": 1019.1135,
+            "values": [
+              856.0258,
+              1019.1135,
+              788.9936
+            ]
+          },
+          "DBI": {
+            "mean": 1.2755,
+            "std": 0.0658,
+            "min": 1.2293,
+            "max": 1.3507,
+            "values": [
+              1.2464,
+              1.2293,
+              1.3507
+            ]
+          }
+        },
+        "10x_human_lymph_node_D1": {
+          "ARI": {
+            "mean": 0.2712,
+            "std": 0.007,
+            "min": 0.2641,
+            "max": 0.278,
+            "values": [
+              0.2641,
+              0.2714,
+              0.278
+            ]
+          },
+          "NMI": {
+            "mean": 0.3695,
+            "std": 0.0073,
+            "min": 0.3612,
+            "max": 0.3749,
+            "values": [
+              0.3612,
+              0.3724,
+              0.3749
+            ]
+          },
+          "AMI": {
+            "mean": 0.3645,
+            "std": 0.0073,
+            "min": 0.3562,
+            "max": 0.3699,
+            "values": [
+              0.3562,
+              0.3674,
+              0.3699
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.2115,
+            "std": 0.0028,
+            "min": 0.2084,
+            "max": 0.2139,
+            "values": [
+              0.2084,
+              0.2139,
+              0.2123
+            ]
+          },
+          "CHI": {
+            "mean": 788.4737,
+            "std": 21.1387,
+            "min": 764.3281,
+            "max": 803.6426,
+            "values": [
+              797.4503,
+              803.6426,
+              764.3281
+            ]
+          },
+          "DBI": {
+            "mean": 1.3271,
+            "std": 0.0274,
+            "min": 1.3077,
+            "max": 1.3584,
+            "values": [
+              1.3584,
+              1.3152,
+              1.3077
+            ]
+          }
+        },
+        "Mouse_Brain_E11_S1": {
+          "ARI": {
+            "mean": 0.4443,
+            "std": 0.0246,
+            "min": 0.4171,
+            "max": 0.465,
+            "values": [
+              0.465,
+              0.4508,
+              0.4171
+            ]
+          },
+          "NMI": {
+            "mean": 0.5557,
+            "std": 0.0216,
+            "min": 0.5307,
+            "max": 0.5694,
+            "values": [
+              0.5694,
+              0.567,
+              0.5307
+            ]
+          },
+          "AMI": {
+            "mean": 0.5507,
+            "std": 0.0216,
+            "min": 0.5257,
+            "max": 0.5644,
+            "values": [
+              0.5644,
+              0.562,
+              0.5257
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.1944,
+            "std": 0.0091,
+            "min": 0.1843,
+            "max": 0.202,
+            "values": [
+              0.1968,
+              0.202,
+              0.1843
+            ]
+          },
+          "CHI": {
+            "mean": 149.6564,
+            "std": 6.051,
+            "min": 142.8801,
+            "max": 154.5197,
+            "values": [
+              151.5694,
+              154.5197,
+              142.8801
+            ]
+          },
+          "DBI": {
+            "mean": 1.8755,
+            "std": 0.0135,
+            "min": 1.8662,
+            "max": 1.8911,
+            "values": [
+              1.8911,
+              1.8693,
+              1.8662
+            ]
+          }
+        },
+        "Mouse_Brain_E13_S1": {
+          "ARI": {
+            "mean": 0.2487,
+            "std": 0.0108,
+            "min": 0.2364,
+            "max": 0.2569,
+            "values": [
+              0.2527,
+              0.2364,
+              0.2569
+            ]
+          },
+          "NMI": {
+            "mean": 0.4547,
+            "std": 0.0116,
+            "min": 0.445,
+            "max": 0.4676,
+            "values": [
+              0.4516,
+              0.445,
+              0.4676
+            ]
+          },
+          "AMI": {
+            "mean": 0.4497,
+            "std": 0.0116,
+            "min": 0.44,
+            "max": 0.4626,
+            "values": [
+              0.4466,
+              0.44,
+              0.4626
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.1423,
+            "std": 0.0065,
+            "min": 0.1368,
+            "max": 0.1495,
+            "values": [
+              0.1495,
+              0.1368,
+              0.1406
+            ]
+          },
+          "CHI": {
+            "mean": 168.0968,
+            "std": 2.7501,
+            "min": 165.2386,
+            "max": 170.7243,
+            "values": [
+              170.7243,
+              165.2386,
+              168.3275
+            ]
+          },
+          "DBI": {
+            "mean": 1.8995,
+            "std": 0.0288,
+            "min": 1.8804,
+            "max": 1.9326,
+            "values": [
+              1.8804,
+              1.9326,
+              1.8855
+            ]
+          }
+        },
+        "Mouse_Brain_E15_S1": {
+          "ARI": {
+            "mean": 0.5709,
+            "std": 0.0288,
+            "min": 0.5381,
+            "max": 0.592,
+            "values": [
+              0.5381,
+              0.592,
+              0.5827
+            ]
+          },
+          "NMI": {
+            "mean": 0.5976,
+            "std": 0.0026,
+            "min": 0.5946,
+            "max": 0.5994,
+            "values": [
+              0.5994,
+              0.5987,
+              0.5946
+            ]
+          },
+          "AMI": {
+            "mean": 0.5926,
+            "std": 0.0026,
+            "min": 0.5896,
+            "max": 0.5944,
+            "values": [
+              0.5944,
+              0.5937,
+              0.5896
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.2171,
+            "std": 0.0062,
+            "min": 0.21,
+            "max": 0.221,
+            "values": [
+              0.221,
+              0.2205,
+              0.21
+            ]
+          },
+          "CHI": {
+            "mean": 247.9112,
+            "std": 34.3585,
+            "min": 225.5016,
+            "max": 287.4684,
+            "values": [
+              287.4684,
+              225.5016,
+              230.7634
+            ]
+          },
+          "DBI": {
+            "mean": 1.4223,
+            "std": 0.0663,
+            "min": 1.3482,
+            "max": 1.4763,
+            "values": [
+              1.3482,
+              1.4422,
+              1.4763
+            ]
+          }
+        },
+        "Mouse_Brain_E18_S1": {
+          "ARI": {
+            "mean": 0.4591,
+            "std": 0.0073,
+            "min": 0.4516,
+            "max": 0.4663,
+            "values": [
+              0.4663,
+              0.4592,
+              0.4516
+            ]
+          },
+          "NMI": {
+            "mean": 0.5964,
+            "std": 0.0089,
+            "min": 0.5897,
+            "max": 0.6065,
+            "values": [
+              0.5897,
+              0.6065,
+              0.5931
+            ]
+          },
+          "AMI": {
+            "mean": 0.5914,
+            "std": 0.0089,
+            "min": 0.5847,
+            "max": 0.6015,
+            "values": [
+              0.5847,
+              0.6015,
+              0.5881
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.1736,
+            "std": 0.0073,
+            "min": 0.1656,
+            "max": 0.1798,
+            "values": [
+              0.1753,
+              0.1656,
+              0.1798
+            ]
+          },
+          "CHI": {
+            "mean": 223.5897,
+            "std": 32.1781,
+            "min": 186.6376,
+            "max": 245.4325,
+            "values": [
+              238.6991,
+              186.6376,
+              245.4325
+            ]
+          },
+          "DBI": {
+            "mean": 1.8492,
+            "std": 0.1502,
+            "min": 1.7092,
+            "max": 2.0079,
+            "values": [
+              1.7092,
+              2.0079,
+              1.8306
+            ]
+          }
+        }
+      },
+      "overall": {
+        "ARI": {
+          "mean": 0.3857,
+          "std": 0.1193
+        },
+        "NMI": {
+          "mean": 0.497,
+          "std": 0.0939
+        },
+        "AMI": {
+          "mean": 0.492,
+          "std": 0.0939
+        },
+        "Silhouette": {
+          "mean": 0.1975,
+          "std": 0.035
+        },
+        "CHI": {
+          "mean": 410.962,
+          "std": 317.2187
+        },
+        "DBI": {
+          "mean": 1.6082,
+          "std": 0.2852
+        }
+      }
+    },
+    "v14_astra_v1_tuning_dec": {
+      "meta": {
+        "id": "v14_astra_v1_tuning_dec",
+        "name": "ASTRA v1 DEC (Calibrated Tuning)",
+        "tool": "kmeans",
+        "epochs": 400,
+        "color": "#10b981",
+        "tag": "ASTRA v1 Calibrated DEC (SOTA #1)",
+        "description": "ASTRA v1 with calibrated spatial Potts DEC (bridge weight restoration, periodic target freezing, tuned lr=1e-4) \u2014 Achieves SOTA record 0.3953 mean ARI & 0.2533 mean Silhouette across all 6 datasets"
+      },
+      "by_dataset": {
+        "10x_human_lymph_node_A1": {
+          "ARI": {
+            "mean": 0.3384,
+            "std": 0.0049,
+            "min": 0.3329,
+            "max": 0.3422,
+            "values": [
+              0.3422,
+              0.3329,
+              0.3402
+            ]
+          },
+          "NMI": {
+            "mean": 0.412,
+            "std": 0.0036,
+            "min": 0.4079,
+            "max": 0.4144,
+            "values": [
+              0.4144,
+              0.4079,
+              0.4138
+            ]
+          },
+          "AMI": {
+            "mean": 0.407,
+            "std": 0.0036,
+            "min": 0.4029,
+            "max": 0.4094,
+            "values": [
+              0.4094,
+              0.4029,
+              0.4088
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.367,
+            "std": 0.0031,
+            "min": 0.3651,
+            "max": 0.3706,
+            "values": [
+              0.3706,
+              0.3651,
+              0.3653
+            ]
+          },
+          "CHI": {
+            "mean": 2107.5826,
+            "std": 54.3169,
+            "min": 2046.7748,
+            "max": 2151.2957,
+            "values": [
+              2151.2957,
+              2046.7748,
+              2124.6775
+            ]
+          },
+          "DBI": {
+            "mean": 0.8791,
+            "std": 0.017,
+            "min": 0.8595,
+            "max": 0.8904,
+            "values": [
+              0.8904,
+              0.8872,
+              0.8595
+            ]
+          }
+        },
+        "10x_human_lymph_node_D1": {
+          "ARI": {
+            "mean": 0.2681,
+            "std": 0.0129,
+            "min": 0.2551,
+            "max": 0.281,
+            "values": [
+              0.281,
+              0.2683,
+              0.2551
+            ]
+          },
+          "NMI": {
+            "mean": 0.3656,
+            "std": 0.0103,
+            "min": 0.3536,
+            "max": 0.3722,
+            "values": [
+              0.3708,
+              0.3722,
+              0.3536
+            ]
+          },
+          "AMI": {
+            "mean": 0.3606,
+            "std": 0.0103,
+            "min": 0.3486,
+            "max": 0.3672,
+            "values": [
+              0.3658,
+              0.3672,
+              0.3486
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.2802,
+            "std": 0.0075,
+            "min": 0.2736,
+            "max": 0.2883,
+            "values": [
+              0.2736,
+              0.2883,
+              0.2786
+            ]
+          },
+          "CHI": {
+            "mean": 1522.5322,
+            "std": 151.1053,
+            "min": 1370.9071,
+            "max": 1673.1122,
+            "values": [
+              1370.9071,
+              1523.5774,
+              1673.1122
+            ]
+          },
+          "DBI": {
+            "mean": 1.1034,
+            "std": 0.0608,
+            "min": 1.0625,
+            "max": 1.1732,
+            "values": [
+              1.1732,
+              1.0745,
+              1.0625
+            ]
+          }
+        },
+        "Mouse_Brain_E11_S1": {
+          "ARI": {
+            "mean": 0.4365,
+            "std": 0.0302,
+            "min": 0.418,
+            "max": 0.4713,
+            "values": [
+              0.4202,
+              0.4713,
+              0.418
+            ]
+          },
+          "NMI": {
+            "mean": 0.5665,
+            "std": 0.0325,
+            "min": 0.5299,
+            "max": 0.592,
+            "values": [
+              0.5299,
+              0.592,
+              0.5775
+            ]
+          },
+          "AMI": {
+            "mean": 0.5615,
+            "std": 0.0325,
+            "min": 0.5249,
+            "max": 0.587,
+            "values": [
+              0.5249,
+              0.587,
+              0.5725
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.2266,
+            "std": 0.0088,
+            "min": 0.2197,
+            "max": 0.2366,
+            "values": [
+              0.2236,
+              0.2366,
+              0.2197
+            ]
+          },
+          "CHI": {
+            "mean": 198.2952,
+            "std": 16.5352,
+            "min": 179.552,
+            "max": 210.8186,
+            "values": [
+              179.552,
+              204.515,
+              210.8186
+            ]
+          },
+          "DBI": {
+            "mean": 1.7353,
+            "std": 0.0737,
+            "min": 1.6504,
+            "max": 1.7833,
+            "values": [
+              1.6504,
+              1.7833,
+              1.7722
+            ]
+          }
+        },
+        "Mouse_Brain_E13_S1": {
+          "ARI": {
+            "mean": 0.2625,
+            "std": 0.007,
+            "min": 0.2544,
+            "max": 0.2669,
+            "values": [
+              0.2661,
+              0.2669,
+              0.2544
+            ]
+          },
+          "NMI": {
+            "mean": 0.4674,
+            "std": 0.009,
+            "min": 0.4615,
+            "max": 0.4777,
+            "values": [
+              0.4615,
+              0.4777,
+              0.4629
+            ]
+          },
+          "AMI": {
+            "mean": 0.4624,
+            "std": 0.009,
+            "min": 0.4565,
+            "max": 0.4727,
+            "values": [
+              0.4565,
+              0.4727,
+              0.4579
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.1698,
+            "std": 0.0121,
+            "min": 0.1598,
+            "max": 0.1832,
+            "values": [
+              0.1832,
+              0.1598,
+              0.1663
+            ]
+          },
+          "CHI": {
+            "mean": 234.0936,
+            "std": 23.0055,
+            "min": 207.5704,
+            "max": 248.6352,
+            "values": [
+              246.0753,
+              207.5704,
+              248.6352
+            ]
+          },
+          "DBI": {
+            "mean": 1.67,
+            "std": 0.0462,
+            "min": 1.6274,
+            "max": 1.7191,
+            "values": [
+              1.6274,
+              1.6634,
+              1.7191
+            ]
+          }
+        },
+        "Mouse_Brain_E15_S1": {
+          "ARI": {
+            "mean": 0.5923,
+            "std": 0.0302,
+            "min": 0.5575,
+            "max": 0.6125,
+            "values": [
+              0.5575,
+              0.6125,
+              0.6069
+            ]
+          },
+          "NMI": {
+            "mean": 0.6016,
+            "std": 0.025,
+            "min": 0.5728,
+            "max": 0.6167,
+            "values": [
+              0.5728,
+              0.6154,
+              0.6167
+            ]
+          },
+          "AMI": {
+            "mean": 0.5966,
+            "std": 0.025,
+            "min": 0.5678,
+            "max": 0.6117,
+            "values": [
+              0.5678,
+              0.6104,
+              0.6117
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.2626,
+            "std": 0.0045,
+            "min": 0.2578,
+            "max": 0.2668,
+            "values": [
+              0.2578,
+              0.2668,
+              0.263
+            ]
+          },
+          "CHI": {
+            "mean": 363.478,
+            "std": 33.0749,
+            "min": 341.2784,
+            "max": 401.4912,
+            "values": [
+              401.4912,
+              347.6645,
+              341.2784
+            ]
+          },
+          "DBI": {
+            "mean": 1.2672,
+            "std": 0.0478,
+            "min": 1.225,
+            "max": 1.3191,
+            "values": [
+              1.3191,
+              1.225,
+              1.2575
+            ]
+          }
+        },
+        "Mouse_Brain_E18_S1": {
+          "ARI": {
+            "mean": 0.4742,
+            "std": 0.0354,
+            "min": 0.4354,
+            "max": 0.5048,
+            "values": [
+              0.4824,
+              0.5048,
+              0.4354
+            ]
+          },
+          "NMI": {
+            "mean": 0.5993,
+            "std": 0.0039,
+            "min": 0.5948,
+            "max": 0.6019,
+            "values": [
+              0.6012,
+              0.6019,
+              0.5948
+            ]
+          },
+          "AMI": {
+            "mean": 0.5943,
+            "std": 0.0039,
+            "min": 0.5898,
+            "max": 0.5969,
+            "values": [
+              0.5962,
+              0.5969,
+              0.5898
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.2134,
+            "std": 0.0026,
+            "min": 0.2105,
+            "max": 0.2157,
+            "values": [
+              0.2105,
+              0.2157,
+              0.214
+            ]
+          },
+          "CHI": {
+            "mean": 347.7134,
+            "std": 3.3906,
+            "min": 343.8916,
+            "max": 350.36,
+            "values": [
+              348.8885,
+              350.36,
+              343.8916
+            ]
+          },
+          "DBI": {
+            "mean": 1.5521,
+            "std": 0.0744,
+            "min": 1.4948,
+            "max": 1.6362,
+            "values": [
+              1.5254,
+              1.4948,
+              1.6362
+            ]
+          }
+        }
+      },
+      "overall": {
+        "ARI": {
+          "mean": 0.3953,
+          "std": 0.1232
+        },
+        "NMI": {
+          "mean": 0.5021,
+          "std": 0.0965
+        },
+        "AMI": {
+          "mean": 0.4971,
+          "std": 0.0965
+        },
+        "Silhouette": {
+          "mean": 0.2533,
+          "std": 0.064
+        },
+        "CHI": {
+          "mean": 795.6159,
+          "std": 766.3033
+        },
+        "DBI": {
+          "mean": 1.3678,
+          "std": 0.3233
+        }
+      }
+    },
+    "v15_astra_v1_tuning_dec_250ep": {
+      "meta": {
+        "id": "v15_astra_v1_tuning_dec_250ep",
+        "name": "ASTRA v1 DEC (250 Train Ep)",
+        "tool": "kmeans",
+        "epochs": 500,
+        "color": "#d946ef",
+        "tag": "DEC 250 Train Ep (SOTA Silhouette)",
+        "description": "ASTRA v1 Calibrated DEC with 250 Stage 2 training epochs (500 total epochs) \u2014 Achieves all-time record mean Silhouette of 0.2829 across all 6 datasets (up to 0.4322 on Lymph Node A1) and 0.3881 mean ARI"
+      },
+      "by_dataset": {
+        "10x_human_lymph_node_A1": {
+          "ARI": {
+            "mean": 0.3346,
+            "std": 0.0047,
+            "min": 0.3312,
+            "max": 0.34,
+            "values": [
+              0.34,
+              0.3312,
+              0.3326
+            ]
+          },
+          "NMI": {
+            "mean": 0.4092,
+            "std": 0.0009,
+            "min": 0.4082,
+            "max": 0.41,
+            "values": [
+              0.41,
+              0.4093,
+              0.4082
+            ]
+          },
+          "AMI": {
+            "mean": 0.4042,
+            "std": 0.0009,
+            "min": 0.4032,
+            "max": 0.405,
+            "values": [
+              0.405,
+              0.4043,
+              0.4032
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.4245,
+            "std": 0.0078,
+            "min": 0.4167,
+            "max": 0.4322,
+            "values": [
+              0.4248,
+              0.4167,
+              0.4322
+            ]
+          },
+          "CHI": {
+            "mean": 2619.0968,
+            "std": 68.2609,
+            "min": 2567.8696,
+            "max": 2696.5889,
+            "values": [
+              2592.8318,
+              2567.8696,
+              2696.5889
+            ]
+          },
+          "DBI": {
+            "mean": 0.7823,
+            "std": 0.0055,
+            "min": 0.7768,
+            "max": 0.7879,
+            "values": [
+              0.7823,
+              0.7879,
+              0.7768
+            ]
+          }
+        },
+        "10x_human_lymph_node_D1": {
+          "ARI": {
+            "mean": 0.2699,
+            "std": 0.009,
+            "min": 0.2616,
+            "max": 0.2795,
+            "values": [
+              0.2795,
+              0.2685,
+              0.2616
+            ]
+          },
+          "NMI": {
+            "mean": 0.3715,
+            "std": 0.0109,
+            "min": 0.359,
+            "max": 0.3789,
+            "values": [
+              0.3789,
+              0.3767,
+              0.359
+            ]
+          },
+          "AMI": {
+            "mean": 0.3665,
+            "std": 0.0109,
+            "min": 0.354,
+            "max": 0.3739,
+            "values": [
+              0.3739,
+              0.3717,
+              0.354
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.3217,
+            "std": 0.0132,
+            "min": 0.3089,
+            "max": 0.3353,
+            "values": [
+              0.3089,
+              0.3353,
+              0.3208
+            ]
+          },
+          "CHI": {
+            "mean": 1850.2164,
+            "std": 140.9186,
+            "min": 1700.1708,
+            "max": 1979.7623,
+            "values": [
+              1700.1708,
+              1870.7162,
+              1979.7623
+            ]
+          },
+          "DBI": {
+            "mean": 1.0332,
+            "std": 0.0732,
+            "min": 0.9876,
+            "max": 1.1177,
+            "values": [
+              1.1177,
+              0.9945,
+              0.9876
+            ]
+          }
+        },
+        "Mouse_Brain_E11_S1": {
+          "ARI": {
+            "mean": 0.4329,
+            "std": 0.0303,
+            "min": 0.4112,
+            "max": 0.4676,
+            "values": [
+              0.42,
+              0.4676,
+              0.4112
+            ]
+          },
+          "NMI": {
+            "mean": 0.5582,
+            "std": 0.0193,
+            "min": 0.536,
+            "max": 0.5711,
+            "values": [
+              0.536,
+              0.5675,
+              0.5711
+            ]
+          },
+          "AMI": {
+            "mean": 0.5532,
+            "std": 0.0193,
+            "min": 0.531,
+            "max": 0.5661,
+            "values": [
+              0.531,
+              0.5625,
+              0.5661
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.2349,
+            "std": 0.0075,
+            "min": 0.2263,
+            "max": 0.2395,
+            "values": [
+              0.2395,
+              0.2389,
+              0.2263
+            ]
+          },
+          "CHI": {
+            "mean": 217.5207,
+            "std": 18.5743,
+            "min": 204.3795,
+            "max": 238.7707,
+            "values": [
+              204.3795,
+              238.7707,
+              209.4119
+            ]
+          },
+          "DBI": {
+            "mean": 1.6772,
+            "std": 0.1457,
+            "min": 1.5111,
+            "max": 1.7839,
+            "values": [
+              1.5111,
+              1.7839,
+              1.7365
+            ]
+          }
+        },
+        "Mouse_Brain_E13_S1": {
+          "ARI": {
+            "mean": 0.2646,
+            "std": 0.0012,
+            "min": 0.2634,
+            "max": 0.2658,
+            "values": [
+              0.2647,
+              0.2634,
+              0.2658
+            ]
+          },
+          "NMI": {
+            "mean": 0.4702,
+            "std": 0.0069,
+            "min": 0.4628,
+            "max": 0.4764,
+            "values": [
+              0.4628,
+              0.4715,
+              0.4764
+            ]
+          },
+          "AMI": {
+            "mean": 0.4652,
+            "std": 0.0069,
+            "min": 0.4578,
+            "max": 0.4714,
+            "values": [
+              0.4578,
+              0.4665,
+              0.4714
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.1989,
+            "std": 0.0133,
+            "min": 0.1863,
+            "max": 0.2128,
+            "values": [
+              0.2128,
+              0.1863,
+              0.1977
+            ]
+          },
+          "CHI": {
+            "mean": 306.3538,
+            "std": 32.7377,
+            "min": 268.5762,
+            "max": 326.4248,
+            "values": [
+              324.0603,
+              268.5762,
+              326.4248
+            ]
+          },
+          "DBI": {
+            "mean": 1.4636,
+            "std": 0.0292,
+            "min": 1.4372,
+            "max": 1.4949,
+            "values": [
+              1.4372,
+              1.4949,
+              1.4587
+            ]
+          }
+        },
+        "Mouse_Brain_E15_S1": {
+          "ARI": {
+            "mean": 0.5605,
+            "std": 0.0735,
+            "min": 0.4764,
+            "max": 0.6122,
+            "values": [
+              0.593,
+              0.6122,
+              0.4764
+            ]
+          },
+          "NMI": {
+            "mean": 0.6028,
+            "std": 0.0198,
+            "min": 0.58,
+            "max": 0.615,
+            "values": [
+              0.6134,
+              0.615,
+              0.58
+            ]
+          },
+          "AMI": {
+            "mean": 0.5978,
+            "std": 0.0198,
+            "min": 0.575,
+            "max": 0.61,
+            "values": [
+              0.6084,
+              0.61,
+              0.575
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.2749,
+            "std": 0.0183,
+            "min": 0.2636,
+            "max": 0.2961,
+            "values": [
+              0.265,
+              0.2961,
+              0.2636
+            ]
+          },
+          "CHI": {
+            "mean": 487.1601,
+            "std": 91.8851,
+            "min": 431.4288,
+            "max": 593.214,
+            "values": [
+              431.4288,
+              436.8376,
+              593.214
+            ]
+          },
+          "DBI": {
+            "mean": 1.1493,
+            "std": 0.0466,
+            "min": 1.097,
+            "max": 1.1864,
+            "values": [
+              1.1645,
+              1.097,
+              1.1864
+            ]
+          }
+        },
+        "Mouse_Brain_E18_S1": {
+          "ARI": {
+            "mean": 0.4659,
+            "std": 0.029,
+            "min": 0.4329,
+            "max": 0.4871,
+            "values": [
+              0.4778,
+              0.4871,
+              0.4329
+            ]
+          },
+          "NMI": {
+            "mean": 0.6003,
+            "std": 0.0067,
+            "min": 0.5927,
+            "max": 0.6053,
+            "values": [
+              0.6053,
+              0.6029,
+              0.5927
+            ]
+          },
+          "AMI": {
+            "mean": 0.5953,
+            "std": 0.0067,
+            "min": 0.5877,
+            "max": 0.6003,
+            "values": [
+              0.6003,
+              0.5979,
+              0.5877
+            ]
+          },
+          "Silhouette": {
+            "mean": 0.2423,
+            "std": 0.0029,
+            "min": 0.2405,
+            "max": 0.2457,
+            "values": [
+              0.2409,
+              0.2457,
+              0.2405
+            ]
+          },
+          "CHI": {
+            "mean": 463.4722,
+            "std": 9.5986,
+            "min": 452.3904,
+            "max": 469.1832,
+            "values": [
+              468.843,
+              469.1832,
+              452.3904
+            ]
+          },
+          "DBI": {
+            "mean": 1.3848,
+            "std": 0.0895,
+            "min": 1.3209,
+            "max": 1.487,
+            "values": [
+              1.3463,
+              1.3209,
+              1.487
+            ]
+          }
+        }
+      },
+      "overall": {
+        "ARI": {
+          "mean": 0.3881,
+          "std": 0.1148
+        },
+        "NMI": {
+          "mean": 0.502,
+          "std": 0.0942
+        },
+        "AMI": {
+          "mean": 0.497,
+          "std": 0.0942
+        },
+        "Silhouette": {
+          "mean": 0.2829,
+          "std": 0.0765
+        },
+        "CHI": {
+          "mean": 990.6367,
+          "std": 940.3768
+        },
+        "DBI": {
+          "mean": 1.2484,
+          "std": 0.3108
+        }
+      }
     }
   },
-  "raw_count": 678
+  "raw_count": 732
 }
