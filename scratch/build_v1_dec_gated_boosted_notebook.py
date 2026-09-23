@@ -515,8 +515,11 @@ def mclust_R(adata_or_embeddings, num_cluster, modelNames='EEE', use_pca=True, n
                 except Exception:
                     res = rmclust(df, G=num_cluster)
 
-            if res is not None and hasattr(res, 'names') and 'classification' in res.names:
-                return np.array(res['classification']).astype(int)
+            if res is not None:
+                if hasattr(res, 'names') and 'classification' in res.names:
+                    return np.array(res.rx2('classification')).astype(int)
+                elif hasattr(res, '__len__') and len(res) >= 2:
+                    return np.array(res[-2]).astype(int)
         except Exception as e:
             print(f"[Notice] mclust fallback ({e}). Using KMeans.")
     from sklearn.cluster import KMeans
