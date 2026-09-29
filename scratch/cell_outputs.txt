@@ -1,0 +1,75 @@
+=== CELL 8 SUMMARY OUTPUT ===
+
+All per-seed results saved to ASTRA_v1_DEC_Gated_outputs/ASTRA_v1_DEC_Gated_benchmark_results.csv
+Summary table saved to ASTRA_v1_DEC_Gated_outputs/ASTRA_v1_DEC_Gated_benchmark_summary_mean_std.csv
+
+=== FINAL UNIVERSAL BENCHMARK SUMMARY: Gated Fusion (Mean ± Std across all Datasets) ===
+                Dataset  Seeds ARI (Mean ± Std) NMI (Mean ± Std) AMI (Mean ± Std) Homogeneity (Mean ± Std) V-Measure (Mean ± Std) FMI (Mean ± Std) Silhouette (Mean ± Std)     CHI (Mean ± Std) DBI (Mean ± Std)
+10x_human_lymph_node_A1     10  0.3375 ± 0.0057  0.4203 ± 0.0043  0.4162 ± 0.0043          0.4237 ± 0.0056        0.4203 ± 0.0043  0.4936 ± 0.0038         0.3915 ± 0.0044 2811.9979 ± 131.9951  0.8101 ± 0.0135
+10x_human_lymph_node_D1     10  0.3286 ± 0.0255  0.3819 ± 0.0082  0.3765 ± 0.0082          0.3802 ± 0.0081        0.3819 ± 0.0082  0.5010 ± 0.0270         0.3441 ± 0.0157 2065.5948 ± 279.0772  0.9071 ± 0.0529
+     Mouse_Brain_E11_S1     10  0.4726 ± 0.0149  0.5656 ± 0.0096  0.5608 ± 0.0097          0.6598 ± 0.0122        0.5656 ± 0.0096  0.6011 ± 0.0121         0.2643 ± 0.0089   334.5545 ± 34.8860  1.4611 ± 0.1692
+     Mouse_Brain_E13_S1     10  0.2426 ± 0.0122  0.4431 ± 0.0100  0.4338 ± 0.0102          0.5202 ± 0.0122        0.4431 ± 0.0100  0.3921 ± 0.0112         0.1944 ± 0.0044   286.7277 ± 17.1843  1.4663 ± 0.0930
+     Mouse_Brain_E15_S1     10  0.5331 ± 0.0205  0.5781 ± 0.0108  0.5713 ± 0.0109          0.5635 ± 0.0113        0.5781 ± 0.0108  0.6202 ± 0.0198         0.3008 ± 0.0306   449.1380 ± 46.8950  1.0835 ± 0.1143
+     Mouse_Brain_E18_S1     10  0.4748 ± 0.0323  0.5886 ± 0.0075  0.5808 ± 0.0076          0.6041 ± 0.0091        0.5886 ± 0.0075  0.5565 ± 0.0281         0.2417 ± 0.0042   461.0405 ± 41.2630  1.2685 ± 0.0409
+
+[Trajectory Profiling] Exported complete 24000 rows to: ASTRA_v1_DEC_Gated_outputs/ASTRA_v1_DEC_Gated_epoch_trajectories.csv
+
+
+=== CELL 11 LINEARITY OUTPUT ===
+
+=====================================================================================
+ CROSS-SEED LINEARITY & SPREAD DIAGNOSTICS (ARI & SILHOUETTE)
+=====================================================================================
+Dataset: 10x_human_lymph_node_A1        | Seeds Tested: 10
+   • ARI Spread        -> Mean: 0.3375 | Std: 0.0054 | Min: 0.3282 | Max: 0.3474 | Spread (Max-Min): 0.0192
+   • Silhouette Spread -> Mean: 0.3915 | Std: 0.0042 | Min: 0.3837 | Max: 0.3967 | Spread (Max-Min): 0.0130
+   ► Linearity Verdict : Ultra-stable flat line (Near-zero variance, high seed independence).
+Dataset: 10x_human_lymph_node_D1        | Seeds Tested: 10
+   • ARI Spread        -> Mean: 0.3286 | Std: 0.0242 | Min: 0.2674 | Max: 0.3505 | Spread (Max-Min): 0.0830
+   • Silhouette Spread -> Mean: 0.3441 | Std: 0.0149 | Min: 0.3157 | Max: 0.3625 | Spread (Max-Min): 0.0468
+   ► Linearity Verdict : Noticeable variation across seeds (8.3% spread).
+Dataset: Mouse_Brain_E11_S1             | Seeds Tested: 10
+   • ARI Spread        -> Mean: 0.4726 | Std: 0.0141 | Min: 0.4487 | Max: 0.4888 | Spread (Max-Min): 0.0401
+   • Silhouette Spread -> Mean: 0.2643 | Std: 0.0085 | Min: 0.2484 | Max: 0.2739 | Spread (Max-Min): 0.0256
+   ► Linearity Verdict : Near-linear trajectory across seeds (Good stability).
+Dataset: Mouse_Brain_E13_S1             | Seeds Tested: 10
+   • ARI Spread        -> Mean: 0.2426 | Std: 0.0116 | Min: 0.2283 | Max: 0.2681 | Spread (Max-Min): 0.0397
+   • Silhouette Spread -> Mean: 0.1944 | Std: 0.0042 | Min: 0.1832 | Max: 0.1997 | Spread (Max-Min): 0.0165
+   ► Linearity Verdict : Near-linear trajectory across seeds (Good stability).
+Dataset: Mouse_Brain_E15_S1             | Seeds Tested: 10
+   • ARI Spread        -> Mean: 0.5331 | Std: 0.0195 | Min: 0.5105 | Max: 0.5644 | Spread (Max-Min): 0.0539
+   • Silhouette Spread -> Mean: 0.3008 | Std: 0.0290 | Min: 0.2560 | Max: 0.3438 | Spread (Max-Min): 0.0878
+   ► Linearity Verdict : Near-linear trajectory across seeds (Good stability).
+Dataset: Mouse_Brain_E18_S1             | Seeds Tested: 10
+   • ARI Spread        -> Mean: 0.4748 | Std: 0.0307 | Min: 0.4142 | Max: 0.5178 | Spread (Max-Min): 0.1037
+   • Silhouette Spread -> Mean: 0.2417 | Std: 0.0040 | Min: 0.2359 | Max: 0.2487 | Spread (Max-Min): 0.0128
+   ► Linearity Verdict : Noticeable variation across seeds (10.4% spread).
+
+
+=== CELL 12 RECOMMENDATION SUMMARY ===
+
+==========================================================================================
+ EPOCH CONVERGENCE & DIVERGENCE DIAGNOSTICS: PEAK SILHOUETTE vs PEAK ARI
+==========================================================================================
+
+
+===============================================================================================
+ EMPIRICAL OPTIMAL EPOCH RECOMMENDATION SUMMARY
+===============================================================================================
+                Dataset  Stage1_Peak_Sil_Epoch  Stage1_Peak_Sil_Val  Stage1_Peak_ARI_Epoch  Stage1_Peak_ARI_Val  Stage2_Peak_ARI_Epoch  Stage2_DEC_Offset_Epoch  Stage2_Peak_ARI_Val  Stage2_Epoch400_ARI_Val  ARI_Gain_from_Optimal_Stopping
+10x_human_lymph_node_A1                     83             0.320264                    140             0.328767                    378                      128             0.339554                 0.338509                        0.001045
+10x_human_lymph_node_D1                    176             0.237360                    250             0.315626                    345                       95             0.302619                 0.287338                        0.015281
+     Mouse_Brain_E11_S1                     49             0.200895                     81             0.456001                    388                      138             0.471821                 0.461241                        0.010580
+     Mouse_Brain_E13_S1                     55             0.152854                     84             0.243116                    397                      147             0.247728                 0.242808                        0.004920
+     Mouse_Brain_E15_S1                     51             0.230816                    123             0.583495                    319                       69             0.537532                 0.508491                        0.029041
+     Mouse_Brain_E18_S1                     45             0.185910                     95             0.445954                    276                       26             0.467319                 0.442221                        0.025098
+
+---------------------------------------------------------------------------
+🎯 OPTIMAL CONFIGURATION RECOMMENDATION:
+   • Recommended PRETRAIN_EPOCHS: 76 (currently 250)
+   • Recommended FINETUNE_EPOCHS: 100 (currently 150)
+   • Total Optimized Epochs:      176 (vs. current 400 epochs)
+   • Training Speedup Factor:     2.27x FASTER (saves 56.0% compute time!)
+   • Average Expected ARI Gain:   +0.0143 (avoids late-stage over-clustering)
+---------------------------------------------------------------------------
+
