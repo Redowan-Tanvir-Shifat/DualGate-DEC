@@ -54,3 +54,7 @@ Thumbs.db
 # MacOS
 .AppleDouble
 .LSOverride
+
+# Large data and AnnData output files
+*.h5ad
+

@@ -1,0 +1,209 @@
+=== CELL 0 (markdown) ===
+## **DualGate-DEC:** Dual-Graph Gated Representation with Calibrated Potts-Regularized Deep Embedding Clustering for Spatial Multi-Omics.
+
+> **Hardware Acceleration**: In Google Colab, select **Runtime > Change runtime type > T4 GPU** before executing.
+
+... (4 lines total)
+
+=== CELL 1 (code) ===
+# Cell 1: Global Configuration & Hyperparameter Initialization (DualGate-DEC)
+import os
+
+# 1. Dataset Selection: Choose indices to benchmark
+# 0: Lymph_Node_A1, 1: Lymph_Node_D1, 2: Mouse_Brain_E11, 3: Mouse_Brain_E13, 4: Mouse_Brain_E15, 5: Mouse_Brain_E18
+DATASET_INDICES = [0, 1, 2, 3, 4, 5]       # Choose datasets: [0], [0, 1], or all [0, 1, 2, 3, 4, 5]
+
+# 2. Benchmark Seeds (Standard 10-seed protocol)
+SEEDS = [42, 0, 7, 123, 1234, 2022, 2023, 2024, 1337]  # Benchmark seeds (Option A: 9-seed protocol)
+
+# 3. Two-Stage Training Protocol (Calibrated 180-Epoch Protocol)
+PRETRAIN_EPOCHS = 80                      # Stage 1: Representation pre-training (optimal knee of curve)
+... (43 lines total)
+
+=== CELL 2 (code) ===
+# Cell 2: Environment & Package Installation in Colab
+!pip install -q scanpy anndata scikit-misc rpy2 "gdown>=5.1.0" torch_geometric
+!R -e "if (!requireNamespace('mclust', quietly=TRUE)) install.packages('mclust', repos='https://cloud.r-project.org')"
+
+... (4 lines total)
+
+=== CELL 3 (code) ===
+# Cell 3: Imports & Environment Configuration
+import os
+import sys
+import copy
+import random
+import numpy as np
+import pandas as pd
+import scipy
+import scipy.sparse as sp
+from typing import Optional, Tuple, Dict, List
+
+import sklearn
+... (67 lines total)
+
+=== CELL 4 (code) ===
+# Cell 4: Universal Preprocessing Engine
+def clr_normalize_each_cell(adata, inplace=True):
+    def seurat_clr(x):
+        s = np.sum(np.log1p(x[x > 0]))
+        exp = np.exp(s / len(x)) if len(x) > 0 else 1.0
+        return np.log1p(x / (exp + 1e-12))
+
+    if not inplace:
+        adata = adata.copy()
+
+    X = adata.X.toarray() if sp.issparse(adata.X) else np.array(adata.X)
+    adata.X = np.apply_along_axis(seurat_clr, 1, X)
+... (59 lines total)
+
+=== CELL 5 (code) ===
+# Cell 5: Multi-View Consensus Graph & Spatial Adjacency Construction
+class DualGraphData(Data):
+    def __init__(self, x_RNA, x_ADT, sim_edge_index, sim_edge_weight,
+                 dist_edge_index, dist_edge_weight, common_edge_index, common_edge_weight):
+        super().__init__()
+        self.x_RNA = x_RNA
+        self.x_ADT = x_ADT
+        self.sim_edge_index = sim_edge_index
+        self.sim_edge_weight = sim_edge_weight
+        self.dist_edge_index = dist_edge_index
+        self.dist_edge_weight = dist_edge_weight
+        self.common_edge_index = common_edge_index
+... (61 lines total)
+
+=== CELL 6 (code) ===
+# Cell 6: Neural Architecture & Gated Attention Fusion (DualGate-DEC) Modules
+class GatedAttentionFusion(nn.Module):
+    """
+    Spot-Adaptive Gated Attention Fusion Module.
+    Computes a learned, per-spot, feature-wise attention gate g in (0, 1)^d:
+        g = Sigmoid(W_g [z1 || z2] + b_g)
+        z_fused = g ⊙ z1 + (1 - g) ⊙ z2
+    Followed by an output projection layer to refine the fused manifold.
+    """
+    def __init__(self, dim: int = 64):
+        super().__init__()
+        self.gate_net = nn.Sequential(
+... (193 lines total)
+
+=== CELL 7 (code) ===
+# Cell 7: Clustering & Two-Stage Training Engine (DualGate-DEC): DualGate-DEC (180 Epochs)
+def mclust_R(adata_or_embeddings, num_cluster, modelNames='EEE', use_pca=True, n_comps=20, random_seed=42):
+    np.random.seed(random_seed)
+    if init_r_mclust():
+        try:
+            import rpy2.robjects as robjects
+            from rpy2.robjects import pandas2ri, default_converter
+            from rpy2.robjects.conversion import localconverter
+            robjects.r.library("mclust")
+            robjects.r["set.seed"](random_seed)
+            rmclust = robjects.r["Mclust"]
+
+... (235 lines total)
+
+=== CELL 8 (code) ===
+# Cell 8: Dataset Directory & Automatic Download Resolver
+CHOICES = [
+    ("10x_human_lymph_node_A1", "https://drive.google.com/drive/folders/10z1N4MwW8Y49o8GlkYGBKVx1N7fiMuyC"),
+    ("10x_human_lymph_node_D1", "https://drive.google.com/drive/folders/1-g_Ca2XMaMXF-MisuVY-wobWDX86O6zz"),
+    ("Mouse_Brain_E11_S1", "https://drive.google.com/drive/folders/1zRwDJrYnks0LRzlAVRqPU7jE_OcStgPo"),
+    ("Mouse_Brain_E13_S1", "https://drive.google.com/drive/folders/1GOufwIRjjfcd9Bi2GKtebzKoPCg2jVud"),
+    ("Mouse_Brain_E15_S1", "https://drive.google.com/drive/folders/1rHkTL5OF5qPsEERypRGMS51SjUQ69tdD"),
+    ("Mouse_Brain_E18_S1", "https://drive.google.com/drive/folders/1Xj1LNIAY93biS6JIMKNRODn5GvtCKADB"),
+]
+
+def resolve_dataset_files(dataset_name: str, folder_url: str):
+    candidate_dirs = [
+... (46 lines total)
+
+=== CELL 9 (code) ===
+# Cell 9: Main Execution Loop across Datasets & Seeds (DualGate-DEC)
+
+RESULTS_DIR = os.path.join(OUTPUT_DIR, 'results') if 'OUTPUT_DIR' in locals() else 'DualGate_DEC_outputs/results'
+os.makedirs(RESULTS_DIR, exist_ok=True)
+
+all_results = []
+all_histories = {}
+all_dataset_adata = {}
+
+for d_idx in DATASET_INDICES:
+    dataset_name, folder_url = CHOICES[d_idx]
+    print(f"\n{'#'*80}\n STARTING DATASET: {dataset_name} (DualGate-DEC)\n{'#'*80}")
+... (179 lines total)
+
+=== CELL 10 (code) ===
+# Cell 10: Cross-Seed Linearity & Metric Spread Suite (Side-by-Side: ARI vs Silhouette across Seeds)
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Retrieve benchmark results from memory or saved CSV
+RESULTS_DIR = os.path.join(OUTPUT_DIR, "results") if 'OUTPUT_DIR' in locals() else "DualGate_DEC_outputs/results"
+VISUALS_DIR = os.path.join(OUTPUT_DIR, "visuals") if 'OUTPUT_DIR' in locals() else "DualGate_DEC_outputs/visuals"
+os.makedirs(VISUALS_DIR, exist_ok=True)
+
+csv_candidates = [
+... (121 lines total)
+
+=== CELL 11 (code) ===
+# Cell 11: Per-Epoch Visual Analytics Suite (Unified Multi-Dataset Trajectory)
+import os
+import matplotlib.pyplot as plt
+import numpy as np
+
+VISUALS_DIR = os.path.join(OUTPUT_DIR, "visuals") if 'OUTPUT_DIR' in locals() else "DualGate_DEC_outputs/visuals"
+os.makedirs(VISUALS_DIR, exist_ok=True)
+
+if 'all_histories' not in locals() or all_histories is None or len(all_histories) == 0:
+    print("[Notice] No per-epoch training histories found in memory. Please execute Cell 9 first.")
+else:
+    dataset_names = list(all_histories.keys())
+... (83 lines total)
+
+=== CELL 12 (code) ===
+# Cell 12: Side-by-Side Spatial Domain & Attention Map Visualization for ALL Datasets (Unified Figure)
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import scanpy as sc
+
+RESULTS_DIR = os.path.join(OUTPUT_DIR, "results") if 'OUTPUT_DIR' in locals() else "DualGate_DEC_outputs/results"
+VISUALS_DIR = os.path.join(OUTPUT_DIR, "visuals") if 'OUTPUT_DIR' in locals() else "DualGate_DEC_outputs/visuals"
+os.makedirs(VISUALS_DIR, exist_ok=True)
+
+datasets_to_plot = []
+... (150 lines total)
+
+=== CELL 13 (code) ===
+# Cell 13: Latent Embedding Manifold Projections (Side-by-Side UMAP Suite for ALL Datasets)
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import scanpy as sc
+from mpl_toolkits.axes_grid1 import make_axes_locatable
+
+RESULTS_DIR = os.path.join(OUTPUT_DIR, "results") if 'OUTPUT_DIR' in locals() else "DualGate_DEC_outputs/results"
+VISUALS_DIR = os.path.join(OUTPUT_DIR, "visuals") if 'OUTPUT_DIR' in locals() else "DualGate_DEC_outputs/visuals"
+os.makedirs(VISUALS_DIR, exist_ok=True)
+
+... (149 lines total)
+
+=== CELL 14 (code) ===
+# Cell 16: Upload & Synchronize All Outputs to Google Drive
+import os
+import shutil
+import datetime
+
+# 1. Mount Google Drive if in Google Colab environment
+try:
+    from google.colab import drive
+    print("[Drive Sync] Mounting Google Drive...")
+    drive.mount('/content/drive')
+    in_colab = True
+except Exception as e:
+... (51 lines total)
+

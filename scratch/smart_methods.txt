@@ -1,0 +1,942 @@
+=== PAGE 1 ===
+1 ===
+Article https://doi.org/10.1038/s41467-026-70821-5
+SMART: spatial multi-omic aggregation
+using graph neural networks and metric
+learning
+Zhihua Du1,Q i y iC h e n 1,2,W e i l i a n gH u a n g1,2,3,J i n m i a oC h e n4,5,6 &
+Xubin Zheng 2,3
+Spatial multi-omics enables the explora t i o no ft i s s u em i c r o e n v i r o n m e n t sa n d
+heterogeneity from the perspective of different omics modalities across dis-
+tinct spatial domains within tissues. To jointly analyze the spatial multi-omics
+data, computational methods are desired to integrate multiple omics with
+spatial information into a uniﬁed space. Here, we present SMART (Spatial
+Multi-omic Aggregation using gRaph neural networks and meTric learning), a
+computational framework for spatial multi-omic integration. SMART leverages
+a modality-independent modular and stacking framework with spatial coor-
+dinates and adjusts the aggregation using triplet relationships. SMART excels
+at accurately identifying spatial regions of anatomical structures, compatible
+with spatial datasets of any type and number of omics layers, while demon-
+strating exceptional computational efﬁciency and scalability on large datasets.
+Moreover, a variant of SMART, SMART-MS, expands its capabilities to inte-
+grate spatial multi-omics data across multiple tissue sections. In summary,
+SMART provides a versatile, efﬁcient, and scalable solution for integrating
+spatial multi-omics data.
+In recent years, spatial single-omics technologies, such as spatial
+transcriptomics, epigenomics, and metabolomics have established a
+vital role and are regarded as next generation techniques in biological
+and medical research. The emergence of spatial multi-omics enables
+simultaneous detection of different modal omics within the same tis-
+sue section, which offers valuable perspectives for in-depth analysis
+and understanding of gene regulation and microenvironment. Cur-
+rently, the predominant spatial multi-omics technologies encompass
+simultaneous detection of spatial transcriptomics and epigenomics,
+such as CUT&Tag-RNA-seq1 and MISAR-seq2,a sw e l la st h ec o n c u r r e n t
+detection of spatial transcriptomics and proteomics including SM-
+Omics3,S P O T S4, GeoMX DSP 5, Stereo-CITE-seq6 and 10x Genomics
+Visium CytAssist. Different omics can provide complementary infor-
+mation of the tissues, but also pose an urgent demand for computa-
+tional methods capable of integrating multi-omics data and accurately
+identifying distinct spatial domains, such as anatomical structures or
+cell types, within tissues.
+The main challenge in integrating spatial multi-omics data lies in
+the inherent biological heterogeneity across different omics, which
+often exhibit distinct data dimensionalities and distributions. More-
+over, the incorporation of spatial coordinate information complicates
+the integration of these diverse omic data into a uni ﬁed representa-
+tion. Graph neural network-based approaches have demonstrated
+promising performance in modeling spatial information within spatial
+Received: 26 January 2025
+Accepted: 6 March 2026
+Check for updates
+1College of Computer Science and Software Engineering, Shenzhen University, Shenzhen, China.2Dongguan Key Laboratory for AI and Dynamical Systems,
+School of Computing and Information Technology, Great Bay University, Guangdong, China.3Institute for Artiﬁcial Intelligence, Great Bay University,
+Guangdong, China.4Center for Biomedical Data Science and Program in Cancer and Stem Cell Biology, Duke-NUS Medical School, Singapore, Singapore.
+5Bioinformatics Institute (BII), Agency for Science, Technology and Research (A*STAR), Singapore, Singapore.6Immunology Translational Research Program,
+Department of Microbiology and Immunology, Yong Loo Lin School of Medicine, National University of Singapore (NUS), Singapore, Singapore.
+e-mail: micchenj@nus.edu.sg; xbzheng@gbu.edu.cn
+Nature Communications|         (2026) 17:2876 1
+1234567890():,;
+1234567890():,;
+
+
+
+=== PAGE 2 ===
+2 ===
+transcriptomics, such as SpaGCN 7,C C S T8, STAGATE 9,G r a p h S T10,
+conST11,D e e p S T12, and SpaceFlow 13, but these approaches were ori-
+ginally developed for spatial transcriptomics data and have not yet
+been applied to spatial multi-omics data integration. Recently, multi-
+modal machine learning methods have been proposed such as con-
+trastive learning-based methods 14–17, dynamically learning modality
+gap18, and hierarchical multimodal metric learning 19. Although
+numerous computational methods have been proposed for multi-
+omic integration, such as MOFA+20,S t a b M a p21,s c M M22,S e u r a tW N N23,
+CiteFuse24, totalVI 25,S N F26,M E F I S T O27, and multiVI 28,t h e yd on o t
+incorporate the spatial coordinates and are therefore not demon-
+strated the capability to identify spatial domains within tissue samples.
+Recently, SpatialGlue 29, CellCharter 30, MISO 31, COSMOS 32,
+SpaMultiVAE33,a n dP R E S E N T34 were proposed to integrate multi-omics
+data with spatial information. However, MISO, CellCharter, and Spa-
+MultiVAE integrate multi-omics features merely through simple con-
+catenation or basic operations, failing to effectively capture and utilize
+the complementary characteristics among different omics layers,
+which results in suboptimal integration performance. Although COS-
+MOS constructs graph models based on spatial adjacency, such
+approaches primarily capture local spatial information and may over-
+look functionally similar regions that are spatially distant. SpatialGlue
+constructs separate graphs for spatial coordinates and omics features
+rather than generating a uni ﬁed graph representation that jointly
+models both types of information. Moreover, its dual-attention
+mechanism leads to increased computational complexity with the
+number of omics modalities and has not demonstrated to support
+multi-section analysis. PRESENT mainly models speci ﬁc omics mod-
+alities, and its applicability and scalability to emerging omics tech-
+nologies remain to be further evaluated. In addition, its
+computationally intensive statistical parameter estimation process
+further limits its performance. Therefore, there is an urgent need for a
+computation method that can construct a uniﬁed spatial omics graph
+representation and ef ﬁciently process the spatial multi-omics data
+from both single and multiple tissue sections.
+In this work, we propose SMART (Spatial Multi-omic Aggrega-
+tion method using gRaph neural networks and meTric learning), an
+unsupervised deep learning framework that leverages graph sam-
+pling, aggregation and metric learning for spatial multi-omic inte-
+gration. SMART constructs a uni ﬁed graph by incorporating spatial
+coordinates and omic features. It learns the graph representations
+using graph neural networks and re ﬁnes the aggregation process
+based on the relationships among omic spots through metric learn-
+ing, thereby integrating multi-omics data with spatial context into a
+uniﬁed latent space. Furthermore, SMART is applicable to datasets at
+different spatial resolutions and across multiple tissue sections. To
+validate the effectiveness of SMART, we ﬁrst conducted experiments
+on simulated tri-omics data, which demonstrated that SMART theo-
+retically outperforms other methods in both qualitative and quanti-
+tative assessments. Subsequently, we applied SMART to jointly
+detected spatial transcriptomics and proteomics data from human
+lymph nodes, as well as jointly detected spatial transcriptomics and
+epigenomics data from mouse brains. These datasets were generated
+using a variety of spatial multi-omics technologies, encompassing
+methods such as 10x Genomics Visium CytAssist, MISAR-seq 2,
+SPOTS4, Stereo-CITE-seq6. SMART demonstrated superior quantita-
+tive performance and more accurate spatial domain identiﬁcation on
+real-world datasets. Finally, we applied the SMART-MS model, a
+variant of SMART for Multi-Section analysis, to integrate spatial
+transcriptomics and proteomics data from mouse spleen and thymus
+across multiple tissue sections. This approach enabled more precise
+identiﬁcation of cell types and anatomical structures within the tis-
+sues. These experimental results underscore the advantages of
+SMART in analyzing spatial multi-omics data.
+Results
+Overall structure of SMART
+SMART is a computational method using graph neural networks
+combined with metric learning to integrate multiple omics modalities
+and spatial tissue distribution into a uni ﬁed latent representation
+(Fig. 1a). It constructs a graph using spatial coordinates and omic-
+derived principal components to capture spatial correlations across
+tissue spots. Some spots may belong to the same cell type or anato-
+mical structure but be spatially distant. To account for this, we applied
+metric learning with triplet loss to adaptively adjust the latent repre-
+sentation. The input of SMART includes omic matrices from tran-
+scriptomics, proteomics, or epigenomics, along with corresponding
+spatial coordinates indicating locations. SMART aims to derive an
+integrated representation that can provide a more comprehensive
+understanding of spatial domains within tissue samples and is applic-
+able to datasets collected by diverse platforms, including 10x Geno-
+mics Visium CytAssist, MISAR-seq2,S P O T S4 and Stereo-CITE-seq6.
+Instead of analyzing raw or highly variable omic features, we
+applied principal components, which re ﬂect omic variation and
+synergy for further analysis, aligning with the biological premise that
+genes function cooperatively. Moreover, spatial omics data are typi-
+cally sparse due to limitations of current sequencing technologies.
+Directly similarity calculations based on raw omic features can be
+misleading, as zero expression from different spots may be incorrectly
+interpreted as similar. Therefore, we applied principal component
+analysis (PCA) to each omics, reducing high-dimensional expression
+data to lower-dimensional representations that retain biologically
+meaningful patterns. Its variant, SMART-MS, designed for multi-
+section multi-omics integration, utilizes PCA and Harmony to
+remove batch effects, and uses the processed data as input to the
+model (Fig. 1b).
+As cells communicate with their neighbors, each cell within a tis-
+sue is in ﬂuenced by its surrounding environment 35,36.T om o d e lt h i s
+spatial context, SMART constructs spatial neighbor graphs based on
+the spatial coordinates of tissue sections through k-nearest-neighbor
+algorithm (KNN). To integrate omic features with spatial information,
+we applied graph sampling and aggregation (GraphSAGE 37)- b a s e d
+encoders to embed both the spatial neighbor graph and the low-
+dimensional features obtained through PCA. A fully connected net-
+work then integrates the embeddings from different omics to generate
+uniﬁed representations, which can reconstruct omic-speciﬁcf e a t u r e s
+through GraphSAGE-based decoders.
+However, the spatial neighbor graph only captures local spatial
+context and neglects spots that are of the same type but located dis-
+tally within the tissue. Therefore, our model assesses the similarity of
+principal component between spots to identify similar groups. A
+mutual nearest neighbor algorithm (MNN) is employed to detect pairs
+of spots that in each other ’s similar group. These spot pairs are then
+designated as anchor-positive pairs for metric learning. For single-
+section data, positive samples are selected from within the same sec-
+tion, whereas for multi-section data, positive samples are drawn from
+different sections. In both cases, negative samples are consistently
+selected from within the same section as anchors (Fig.1c). A triplet loss
+is constructed to guide the spatial graph by adjusting the representa-
+tion between spots based on their mutual similarity in principal com-
+ponent space, even when they are spatially distant within the tissue.
+SMART is designed to preserve the original omics-speci ﬁcf e a -
+tures in the latent space while maintaining similarity between spots
+and incorporating spatial context. Despite its simplicity, SMART is
+effective for integrating datasets containing two or three omics layers
+and is theoretically scalable to both single-omics and more complex
+multi-omics scenarios. Moreover, SMART supports the integration of
+spatial multi-omics data across different technologies, resolutions, and
+tissue sections (Fig. 1d). To validate the design of SMART, we
+Article https://doi.org/10.1038/s41467-026-70821-5
+Nature Communications|         (2026) 17:2876 2
+
+
+
+=== PAGE 11 ===
+11 ===
+marker genes and proteins, such as CD19 in the follicular zone, CR2 in
+the germinal center, andCD3E and CD4 in T cell–rich areas, across both
+RNA and ADT modalities (Fig. 6c, d). Furthermore, the proportions of
+spatial domains were highly consistent across sections (Fig. 6e), and
+analysis of SMART-MS embeddings revealed modality-speci ﬁc pre-
+ferences for each cluster (Fig. 6f).
+For quantitative evaluation, we used previously de ﬁned super-
+vised metrics for biological signal preservation, and iLISI and kBET
+scores to assess batch effect removal. SMART-MS achieved the highest
+overall score among all compared methods and substantially out-
+performed others in both biological information retention and batch
+effect correction (Fig. 6b). To control for potential bias from ﬁxed
+clustering numbers, we also evaluated clustering performance across a
+range of cluster numbers (4–8). SMART-MS consistently achieved the
+highest ARI scores both across the three sections collectively and for
+each individual section (Fig. 6g). In terms of spatial autocorrelation,
+SMART-MS also attained the highest Moran’sIs c o r e( F i g .6h). These
+results demonstrate that SMART-MS effectively integrates multi-
+section data and accurately identiﬁes spatial domains.
+To further demonstrate the generalizability of SMART, we con-
+ducted additional experiments on two mouse spleen sections gener-
+ated by SPOTS, three high-resolution mouse thymus sections from
+Stereo-CITE-seq, and three mouse postnatal brain sections from spatial
+ATAC-RNA-seq. Although these datasets lack manual annotations to
+serve as ground-truth labels, SMART-MS was still able to identify dis-
+tinct spatial structures, for example by distinguishing cell types in the
+mouse spleen (Supplementary Fig. 17). The similarity metric used for
+comparing the two sections is cosine similarity. Moreover, it con-
+sistently outperformed other methods in terms of batch effect
+removal and spatial autocorrelation (Supplementary Figs. 18–19).
+Discussion
+SMART is an unsupervised deep learning model based on graph neural
+networks and metric learning, designed to integrate multiple omics
+and spatial coordinate information into uniﬁed latent representations.
+These embeddings are optimized to preserve both the modality-
+speciﬁc features of each spot and the spatial similarity between spots,
+enabling effective spatial multi-omics integration. We evaluated
+SMART on simulated tri-omics datasets and real dual-omics datasets,
+combining transcriptomics with either proteomics or chromatin
+accessibility, generated using established techniques. Benchmarking
+results demonstrated that SMART outperformed seven non-spatial
+and two spatial multi-omics integration methods across a range of
+metrics (Supplementary Table 2). To extend its capability to serial
+sections, we developed SMART-MS, which reconstructs a more com-
+plete molecular atlas by incorporating spatial context beyond indivi-
+dual tissue sections, thereby enhancing both resolution and coverage.
+T h ed a t a s e t su s e di nt h i ss t u d ys p a nﬁve platform technologies,
+include between 1000 and nearly 20,000 spots, and cover spatial
+resolutions from nanometer to micrometer scale, highlighting the
+versatility, scalability, and efﬁciency of SMART.
+To incorporate spatial information, SMART builds a k-nearest
+neighbor graph based on spatial coordinates. Both message propa-
+gation and node aggregation in the graph neural network are inher-
+ently constrained by the spatial topology, ensuring that spatial
+information is integrated from the beginning of training. Moreover,
+SAGEConv, which aggregates information from spatial neighbors at
+each layer, allows node embeddings to incorporate expression fea-
+tures from nearby spatial locations, effectively imposing an implicit
+spatial constraint. This design aligns with mainstream spatial tran-
+scriptomics methods such as spaGCN7, STAGATE9,a n dS T A l i g n e r43.T o
+avoid overﬁtting to expression features and neglecting spatial struc-
+ture, we introduced an early stopping mechanism based on the slope
+of the loss curve. Training halts automatically when the change in
+reconstruction or triplet loss stabilizes, helping preserve spatial
+integrity in the learned embeddings.
+In SMART, the trade-off between spot speci ﬁcity and spatial
+structure modeling can be adjusted via the triplet loss weight and the
+reconstruction weight in the spatial graph. The triplet loss emphasizes
+similarity among spots of the same type, regardless of their spatial
+distance. In contrast, the reconstruction loss, computed through a
+GraphSAGE-based neural network that incorporates spatial graphs
+during message passing, constrains the embeddings to re ﬂect the
+underlying spatial structure. SMART introduces a tunable parameter
+λ 2½ 0, 1/C138 to control the trade-off between spatial continuity and
+expression speciﬁcity. Increasing λ emphasizes spatial locality, while
+decreasing it prioritizes expression-based spot type separation.
+Moreover, the number of neighborsk in the spatial graph also affects
+model behavior. It signiﬁcantly inﬂuences spatial structure modeling.
+For example, when k = 0, the model performs well in identifying spot
+types but poorly in capturing spatial domains (Supplementary Fig. 5).
+To validate the design of SMART ’s framework, we conducted a
+series of ablation studies and comparison. We replaced the default
+GraphSAGEConv with different graph encoders, GCNConv, GATConv,
+and GraphConv, keeping other parameters constant. The GraphSA-
+GEConv encoder consistently demonstrated better stability, faster
+convergence, and higher clustering accuracy (Supplementary
+Fig. 1c–e). To construct negative samples for triplet loss, we selected
+the top 60% most distant nodes (measured in Euclidean distance) as
+negatives. A sensitivity analysis across different thresholds (20%, 40%,
+60%, and 80%) revealed that 60% yields the most stable and accurate
+results across multiple datasets (Supplementary Fig. 2). This design
+also aligns well with the concept of “semi-hard negatives” commonly
+used in triplet loss strategies. We also studied the effect of the margin
+parameter ðτÞ in the triplet loss, comparing τ 2f 0:1, 0:2, 0:5, 1:0, 2:0g,
+and found that τ =0 :5 provided robust performance across datasets
+(Supplementary Fig. 4a), which we adopt as the default value in
+SMART. For the construction of anchor-positive pairs, we employed a
+mutual nearest neighbors (MNN) strategy, in which we select node
+pairs that are among each other’s top-n nearest neighbors. To evaluate
+the effect of this design, we conducted an ablation study across dif-
+ferent n values, and analyzed their impact on training stability and
+representation quality (Supplementary Fig. 3g). To quantify the effect
+of the triplet loss, we conducted experiments under three conditions:
+using only the reconstruction loss, using only the triplet loss, and using
+both losses together. We evaluated the spatial clustering consistency
+using supervised metrics across multiple real datasets. The removal of
+the triplet loss notably degraded the model ’s ability to discriminate
+expression structures, especially in tissues with complex organization
+such as the human lymph node (Supplementary Fig. 4c). This supports
+the conclusion that the triplet loss plays a key role in enhancing
+semantic separation in the latent embedding space.
+SMART integrates spatial information using graph neural net-
+works and adopts GraphSAGE (Graph Sample and Aggregate), which
+efﬁciently generates node embeddings via neighbor sampling, making
+it particularly suitable for large-scale or sparse graphs. To integrate
+multi-omics data, SMART employs a modular stacking design, enabling
+it to handle datasets with any number of omics layers. This modular
+design, which processes each omics layer independently, offers both
+scalability and ﬂexibility for accommodating emerging technologies
+capable of pro ﬁling multiple omics simultaneously. Leveraging both
+the GraphSAGE architecture and modular omics integration, SMART
+demonstrates shorter training times compared to methods such as
+PRESENT and SpatialGlue. Across diverse datasets, SMART converges
+reliably within 100 –300 epochs. For instance, on the largest
+transcriptomic-epigenomic spatial dataset (CUT&Tag–RNA-seq mouse
+brain, 9752 spots), SMART achieved the best performance with the
+shortest training time and minimal memory usage. For instance, on the
+Article https://doi.org/10.1038/s41467-026-70821-5
+Nature Communications|         (2026) 17:2876 11
+
+
+
+=== PAGE 12 ===
+12 ===
+largest transcriptomic-epigenomic spatial dataset (CUT&Tag–RNA-seq
+mouse brain, 9752 spots), SMART achieved the best performance with
+the shortest training time and minimal memory usage. Similarly, on
+Stereo-CITE-seq datasets with different spatial resolutions, SMART
+also achieved optimal training time and memory ef ﬁciency. These
+results highlight SMART’s computational efﬁciency and its suitability
+for large-scale spatial omics applications. Moreover, SMART still per-
+forms well on tissue types with high spatial heterogeneity. To further
+validate this, we conducted additional experiments using tumor
+datasets, including the 10X breast cancer and glioblastoma
+datasets44,45. However, the lack of manual annotations in these datasets
+limited their applicability for fully quantitative evaluation. Our results
+show that SMART, when applied to multi-omics data (RNA and pro-
+tein), can successfully identify continuous spatial domains even in
+highly heterogeneous tissues (Supplementary Figs. 20–23). Compared
+to using single-omics data alone, the integration of multi-omics data
+signiﬁcantly enhances the ability to capture spatial structure. Of note,
+although SMART is primarily designed for spot-based data, it is
+applicable to single-cell–segmented data. Here, spot-based data refer
+to datasets where each spatial unit represents aﬁxed-size region that is
+neatly arranged and may aggregate signals from multiple cells (Sup-
+plementary Notes), whereas single-cell-segmented data refer to data-
+sets in which each spatial unit corresponds to an individual biological
+cell obtained via image-guided segmentation or imaging-based tech-
+nologies (Supplementary Notes). In spot-based analyses, nodes cor-
+respond to spots or bins, spatial graphs are built based on the
+coordinates of spatial units using a k-nearest-neighbor (kNN) strategy.
+In single-cell-segmented analyses, nodes correspond to individual
+cells, with cell centroids used as spatial coordinates. kNN or radius of
+one cell distance to select the nearest cells around can both be used in
+spatial graph construction (Supplementary Fig. 24). Because SMART
+formulates spatial multi-omics data as a graph over spatial units,
+replacing spots with cells only changes the granularity of graph nodes
+without altering the model architecture. Apart from the substitution of
+spatial units, other model components, loss functions, and hyper-
+parameters remain unchanged for single-cell-segmented data.
+SMART was originally designed for spot-level spatial data as the
+primary application scenario. However, it is also applicable to single-
+cell-segmented data by simply replacing the meaning of nodes from
+spots to cells without modifying th e network architecture or optimi-
+zation strategy. An additional experiment on cell-segmented data
+derived from the same Stereo-CITE-seq dataset yields similar results
+with those obtained from spot-based data (Supplementary Fig. 25).
+When the same data source can simultaneously generate spot-level
+data and single-cell segmented data, SMART does not exhibit a pre-
+ference for any particular input form in our experimental results
+(Supplementary Fig. 25). However, different input data quality may
+inﬂuence the model’s performance. For example, in our Stereo-CITE-
+seq experiment (Fig. 5c), settings with a bin size between 20 and 100
+yielded better performance compared to ﬁner or coarser spatial divi-
+sions. For single-cell segmented data, spatial granularity is no longer a
+primary factor, but model performance may be affected by the accu-
+racy of the cell segmentation algorithm. For both input types, the
+differences arising from the quality and characteristics of the input
+data itself are likely much higher than those induced by the model.
+For better usage of SMART, we would like to highlight three
+typical situations where SMART is preferred: (1) SMART is preferred for
+spatially discrete (non-contiguous) niches of the same type, such as
+follicles in spleen. It is because SMART not only performs neighbor-
+hood aggregation to capture spatially adjacent spots/cells but also
+incorporates a triplet loss to detect similarities among distant spots/
+cells, while CellCharter only conducts neighborhood aggregation. (2)
+Multi-section spatial multi-omics data. For multiple sections, SMART
+constructs cross-section triplets, which enables better capture of
+relationships across sections. (3) For large-scale datasets. Owing to its
+streamlined architectural design, SMART can reduce both computa-
+tion time and memory consumption (Fig. 5b, d, e).
+Despite its strong performance in identifying spatial domains and
+discrete tissue structures, SMART also has limitations. SMART prior-
+itizes feature-driven discrimination of spatial units and the accurate
+identiﬁcation of domain spots, rather than explicitly enforcing strong
+spatial smoothness. As a result, in tissues where spatial domains vary
+continuously with gradual transitions, SMART may yield embeddings
+with unclear boundaries compared with methods that impose stronger
+spatial continuity priors. This behavior re ﬂects an inherent trade-off
+between preserving molecular heterogeneity and enforcing spatial
+smoothness. Moreover, while the modality-independent network
+architecture of SMART offers notable advantages in computational
+efﬁciency and scalability, the current lack of explicit modeling of inter-
+modality relationships may limit SMART’s ability to capture complex
+biological interplay across omics layers. SMART does not yet support
+integration across sections with completely non-overlapping mod-
+alities (e.g., RNA in one section and protein in another with no shared
+spots) or with different omics compositions (e.g., integrating an
+RNA + ATAC section and an RNA+protein section). In the near future,
+we plan to incorporate modules that model inter-modality interactions
+while preserving spatial domain identi ﬁcation. As cross-modality
+interactions are critical for understanding molecular processes,
+enhancing SMART in this way would improve integration accuracy,
+interpretability, and support both modality-speci ﬁc and shared
+domain discovery.
+Methods
+Ethics statement
+This study exclusively used publicly available datasets. No new human
+or animal samples were collected, and no experiments involving
+human participants or animals were performed by the authors.
+Therefore, ethical approval was not required for this study. Sex and/or
+gender was not considered in the study design or analysis, as this work
+focuses on computational method development rather than biological
+comparisons between sexes or genders, and sex- or gender-
+disaggregated information was not consistently available across the
+public datasets used.
+Data
+Simulated data were generated using the method outlined by Townes
+et al.41, which is designed to produce synthetic datasets with speci ﬁc
+spatial structures, facilitating the validation of the model ’s ability to
+identify and process spatial features effectively. The simulation gen-
+erated multivariate counts with spatial correlation patterns. We use the
+ggblocks simulation which is based on the Indian Buffet Process, where
+each latent factor represents a typical spatial pattern de ﬁned over a
+36 × 36 grid of locations (N = 1296 spatial locations). For the RNA and
+ATAC modalities, we generated spatial expression matrices of size
+1296 cells × 1000 genes (peaks) characterized by four factors and fol-
+lowing a zero-inﬂated negative binomial distribution (ZINB). For the
+protein modality, we generated a spatial expression matrix of size
+1296 cells × 100 proteins characterized by four factors and following a
+negative binomial distribution (NB). The negative binomial distribu-
+tion introduces randomness by modeling the variability of discrete
+events. This variability is considered noise, representing the uncertain
+portion of the data and simulating the random ﬂuctuations observed
+in real-world data.
+10x Genomics CytAssist Visium datasets were generated using the
+10x Genomics CytAssist Visium platform, which enables the joint
+proﬁling of transcriptome and protein expression. They include the
+human lymph node dataset used in SMART for spatial transcriptomics
+and proteomics integration, and the three-section tonsil dataset used
+in SMART-MS for multi-section integration. This platform integrates
+spatial whole-transcriptome sequencing with multiplexed protein
+Article https://doi.org/10.1038/s41467-026-70821-5
+Nature Communications|         (2026) 17:2876 12
+
+
+
+=== PAGE 13 ===
+13 ===
+detection on a single tissue section via next-generation sequencing
+(NGS), with a spatial resolution of 55µm, a spot spacing of 100µm, and
+an imaging area of 6.5 mm × 6.5 mm. The lymph node dataset consists
+of two tissue sections: Human Lymph Node A1 (3484 spots) and D1
+(3359 spots), each containing expression proﬁles of 18,085 genes and
+31 proteins. The tonsil dataset includes three sections with 4326, 4519,
+and 4521 spots, respectively. Each section contains 18,085 genes; the
+ﬁrst two sections include 31 proteins, while the third section includes
+35 proteins.
+MISAR-seq mouse brain datasets were generated by measuring
+spatial transcriptome and chromatin accessibility in the mouse brain
+u s i n gM I S A R - s e q ² ,am i c r oﬂuidic indexing –based spatial assay for
+transposase-accessible chromatin and RNA sequencing. MISAR-seq
+enables spatially resolved joint proﬁling of chromatin accessibility and
+gene expression. In this dataset, the tissue is positioned on a micro-
+ﬂuidic chip, where a grid-based spatial barcoding system assigns
+unique DNA barcodes across 2500 grids, each 50 × 50 µm, covering
+approximately 5–20 cells per grid. This dataset includes eight sections
+of the mouse fetal brain at embryonic days, i.e., E11.0, E13.5, E15.5, and
+E18.5. The number of grids covered by the sections ranges from 1263 to
+2248, with a total of 32,285 sequenced genes and peak counts varying
+from 60,112 to 143,879.
+Spatial Epigenome–Transcriptome mouse brain datasets origi-
+nate from the method proposed by Zhang et al. 1, including spatial
+ATAC–RNA-seq and CUT&Tag –RNA-seq, which enable simultaneous
+detection of chromatin accessibility or histone modi ﬁcations (e.g.,
+H3K27me3, H3K27ac, or H3K4me3) together with gene expression
+within a single tissue section at near single-cell resolution. In the P22
+mouse brain coronal sections, a 100 × 100 barcode grid (pixel size:
+20 µm) was used to cover the entire hemisphere region, with most
+pixels capturing 1–3 cells. The RNA + H3K27me3 dataset used to eval-
+uate the scalability of SMART contains 9752 spots, 70,470 peaks, and
+25,881 genes. Meanwhile, the RNA + ATAC dataset used to assess multi-
+section integration with SMART-MS includes three sections with 2372,
+2497, and 9215 spots, respectively, along with 161,514 peaks and
+18,107 genes.
+STARmap-RIBOmap-Align datasets were generated by applying
+STARmap, a high-resolution spatial transcriptomics technology
+developed by Wang et al.46, and RIBOmap, a three-dimensional in situ
+spatial translatomics method introduced by Zeng et al. 47,t oc o n -
+secutive mouse brain tissue sections, enabling joint measurement of
+transcriptomic and translatomic proﬁles for 5,413 genes at single-cell
+and molecular resolution. The STARmap section contained
+59,165 spots, and the RIBOmap section contained 58,692 spots. Using
+the CAST projection algorithm introduced by Tang48, spots from the
+STARmap section were aligned to those in the RIBOmap section,
+resulting in dual-omics data for 58,692 spots.
+The SPOTS mouse spleen dataset was generated using Spatial
+PrOtein and Transcriptome Sequencing (SPOTS) ⁴ to pro ﬁle spatial
+transcriptomic and proteomic data for assessing multi-section inte-
+gration with SMART-MS. Similar to 10X Human Lymph Node dataset,
+SPOTS also offers a spatial resolution of 55 µm, with a distance of
+100 µm between spots, covering an imaging area of 6.5 mm × 6.5 mm.
+This dataset includes two sections, SPOTS Spleen Replicate 1 and
+SPOTS Spleen Replicate 2, containing 2647 and 2759 spots, respec-
+tively, with each section capturing the expression of 32,285 genes and
+21 antibody-derived tags (ADTs).
+Stereo-CITE-seq datasets were generated using the method pro-
+posed by Liao et al. 6, which combines CITE-seq with Stereo-seq to
+enable simultaneous proﬁling of the transcriptome and proteome on
+the same tissue section at subcellular spatial resolution (0.5 µm) with
+high reproducibility and precision. This technique achieves a spatial
+resolution of up to 0.22 µm, with a spot spacing of 0.5 µma n da n
+imaging area of 200 mm². The mouse spleen dataset used to evaluate
+the scalability of SMART was processed into multiple resolution levels,
+including Bin10 (5 µm), Bin20 (10 µm), Bin50 (25 µm), Bin100 (50 µm),
+Bin150 (75 µm), and Bin200 (100 µm), comprising 756,430; 189,867;
+30,652; 7,782; 3507; and 2001 spots, respectively. In addition to spot-
+level representations generated by spatial binning, we also used the
+image-guided cell segmentation results provided by the Stereo-CITE-
+seq pipeline (cellbin.gef), in which RNA and protein signals are
+aggregated at the single-cell level. These data were used to evaluate
+SMART’s applicability to single-cell –segmented spatial data. This
+dataset includes expression data for 29,034 genes and 128 ADTs. For
+evaluating multi-section integration with SMART-MS, we used three
+mouse thymus sections at Bin50 resolution (25 µm), which contain
+4253, 4646, and 4228 spots, respectively. Each section captures
+expression proﬁles for 23,221 to 23,960 genes and 19 ADTs.
+Data preprocessing
+S p a t i a lt r a n s c r i p t o m i cd a t aw e r ep r e p r o c e s s e db yﬁrst removing genes
+expressed in fewer than 10 spots to minimize the impact of low-
+abundance signals. The top 3000 or 5000 highly variable genes were
+then selected to retain features contributing most to data variability.
+Expression counts were normalized by scaling the total expression in
+each spot to 10,000 to account for differences in sequencing depth,
+followed by logarithmic transformation to reduce the in ﬂuence of
+highly expressed genes and approximate a normal distribution. The
+data were subsequently scaled to zero mean and unit variance.
+Spatial chromatin accessibility data were preprocessed by ﬁrst
+applying a TF –IDF transformation to accessible chromatin regions,
+with a scaling factor of 10,000 to downweight commonly accessible
+regions and emphasize features with higher variability across spots.
+Peak counts within each spot were then normalized by scaling the total
+signal to 10,000 to correct for differences in sequencing depth. A
+logarithmic transformation was subsequently applied to stabilize var-
+iance and reduce the inﬂuence of highly accessible regions, preparing
+the data for downstream analyses.
+Spatial protein data were preprocessed by ﬁrst applying a cen-
+tered log-ratio transformation to remove scale differences across
+proteins. The data were then standardized to zero mean and unit
+variance to ensure that all protein features were on a comparable scale
+for downstream analyses.
+The SMART framework
+SMART is a deep learning model that leverages graph neural networks
+and metric learning to integrate spatially-resolved multi-modal omics
+into uniﬁed embeddings. For each modality, SMART extracts principal
+components (PCs) using principal component analysis (PCA) and
+constructs spatial neighboring graphs with PCs as node features.
+Spatial graphs are built based on the coordinates of spatial units using
+a k-nearest-neighbor (kNN) strategy. In spot-based analyses, nodes
+correspond to spots or bins, whereas in single-cell –segmented ana-
+lyses, nodes correspond to individual cells, with cell centroids used as
+spatial coordinates. For single-cell–segmented data, radius within one
+cell distance to select the nearest cells around can also be used in
+spatial graph construction. Then, the model employs SAGEConv
+(Sample and Aggregate Convolution) to aggregate both the spatial
+information and the PCs from a speci ﬁc modal omics, thereby syn-
+thesizing a integrate representat ion of the omics. Ultimately, these
+representations are combined into a uniﬁed intermodal embedding.
+However, using spatial neighboring graphs for aggregation may
+neglect the feature correlations even in long distance. Therefore, we
+further adjust the graph aggregation using metric learning with triplet
+loss to ensure the mutual correlation between spots or bins in the
+original omics. The loss functions of reconstruction to the original
+omics and the triplet loss are crucial to guarantee the representation of
+the original omic intact after embedding with spatial information.
+In a spatial multi-omics dataset featuring three distinct omics
+modalities, the inputs to SMART consist of characteristics for each
+Article https://doi.org/10.1038/s41467-026-70821-5
+Nature Communications|         (2026) 17:2876 13
+
+
+
+=== PAGE 14 ===
+14 ===
+modality X1 2 Rm × n1 , X2 2 Rm × n2 ,a n d X3 2 Rm × n3 and the spatial
+coordinatesS 2 Rm ×2 .H e r em represents the number of spots in the
+tissue section, while n1, n2,a n d n3 correspond to the number of fea-
+tures in the three omics modality, for example, the number of genes in
+transcriptome. In the simulated spatial multi-omics data,X1, X2,a n dX3
+represent the features of transcriptome, proteome, and epigenome.
+The output of SMART is a uniﬁed embedded representationZ2RN × f in
+the low-dimensional latent space, which integrates information from
+multiple spatial omics. The parameterf is denoted as the dimension in
+the latent space. If there are two omics, the inputs become X1 2
+Rm × n1 , X2 2 Rm × n2 and the rest of the operation is the same. Overall,
+the main components of SMART can be categorized intoﬁve modules:
+principal component analysis, spatial neighboring graph construction,
+SAGEConv encoder, triplet construction, and SAGEConv decoder. Each
+module is elaborated in the following sections.
+Principal component analysis
+We ﬁrst apply PCA to the preprocessed data from each modality:
+X1 2 Rm × n1 , X2 2 Rm × n2 ,a n d X3 2 Rm × n3 , in order to reduce the
+dimensionality of the data to d1, d2 and d3 dimensions, respectively.
+Speciﬁcally, after applying PCA, we obtain the dimensionality-reduced
+feature matrices: X1 2 Rm × d1 , X2 2 Rm × d2 and X3 2 Rm × d3 .B yr e t a i n -
+ing the most representative principal components, we achieve the
+dimensionality reduction. Typically, the dimensionality of the tran-
+scriptomics and chromatin accessibility modalities is reduced to 30,
+while the dimensionality of the proteomics modality is determined
+based on the number of ADTs.
+Spatial neighboring graph construction
+To learn the spatial coordination of omics, we constructed a spatial
+neighboring graph with each spot or bin as node and principal com-
+ponents as node feature. Each node (spot or bin) was connected to its k
+nearest neighbors according to the Euclidean distance between spots
+on the coordinates. Consequently, the spatially-resolved omics was
+converted into an undirected spatial neighbor graphG = ðV , EÞ,w h e r e
+V represents m spots and E represents the set of connecting edges
+among the spots in their k nearest neighbors. The number of neigh-
+bors k was set to 4 for datasets with a quadrilateral spatial layout (e.g.,
+SPOTS, MISAR-seq, and Stereo-CITE-seq), and to 6 for 10X Visium data
+with a hexagonal lattice. We denotedA2Rm × m as the adjacency matrix
+of the graph G and Aij = 1 when there is an edge between node i and
+node j,o t h e r w i s eAij =0 .
+SAGEConv encoder and multimodal feature integration
+SAGEConv (Sample and Aggregate Convolution) is a convolution layer
+designed to ef ﬁciently capture the graph structure and learn high-
+quality representation for graph features, particularly well-suited for
+large-scale graph data in spatial multi-omics. It samples a subset of the
+neighboring nodes and aggregates their features, thus reducing
+computational complexity. SAGEConv employs various aggregation
+functions and is stacked in multiple layers to enhance node repre-
+sentation. For omicsi(i 2f 1, 2, 3g), we use the principal componentseXi
+as input to SAGEConv encoder to learn the graph-speci ﬁc repre-
+sentation Hi of each node. hi
+l
+v represents node v’s representation of
+the original feature of omicsi through thel-th (l 2f 1, 2, /C1/C1/C1 , Lg) layer of
+SAGEConv encoder. The formula is as follows:
+hi
+l
+N vðÞ = f N vðÞðÞ ð1Þ
+hi
+l
+v = gðσ Wi
+l /C1½ hi
+l/C0 1
+v ; hi
+l
+N vðÞ /C138
+/C16/C17
+Þð 2Þ
+where f ðxÞ is an aggregator function and we use the mean function as
+the aggregate function which formula is as follows:
+f N vðÞðÞ = 1
+NðvÞ
+/C12/C12 /C12/C12
+X
+u2NðvÞ
+h l/C0 1ðÞ
+u ð3Þ
+NðvÞ represents the set of neighbors of nodev in the spatial neighbor
+graph G = ðV , EÞ.W i denote a trainable weight matrix and
+σ xðÞ =m a xð0, xÞ is a nonlinear activation function. The normalization
+function gxðÞ = x
+jjxjj2
+applies L2 normalization to the updated node
+embeddings, ensuring that the feature vector for each node has a unit
+Euclidean norm.
+In the output of omics i embeddingshi
+L
+v 2 Rf , f is the dimension
+of latent embedded representation. By default, f is set to 64. We use
+the fully connected layer to integrate the SAGEConv output of differ-
+ent omics. Assuming integrating three omics, we ﬁrst perform con-
+catenation, i.e., hv = ½h1
+L
+v ; h2
+L
+v ; h3
+L
+v /C1382 R3f , and obtain latent embedded
+representation Z 2 Rf that integrates all modalities using fully con-
+nected layer
+Z=W /C1 hv +b ð4Þ
+where W denotes a trainable weight matrix that transforms the input
+into another feature space, andb denotes a trainable bias vector. The
+number of GraphSAGE encoder layers was set to two based on the
+results of an ablation study (Supplementary Fig. 1a).
+SAGEConv decoder
+SAGEConv decoder is designed to reconstruct the principal compo-
+nents of different omics from the latent embedded representation. For
+omics i(i 2f 1, 2, 3g), we the useﬁnal latent embedded representationZ
+as input to SAGEConv decoder to reconstruct the graph-speci ﬁc
+representationehi of each node. The decoder is composed of multiple
+stacked layers to enhance reconstruction capabilities.ehi
+l
+v is denoted as
+the representation of nodev reconstruction feature of omicsi through
+the l-th ( l 2f 1, 2, /C1/C1/C1 , Lg) layer of SAGEConv decoder. In particular,
+ehi
+0
+v = Z. The formula is as follows:
+ehi
+l
+N vðÞ = f N vðÞðÞ ð5Þ
+ehi
+l
+v = gðσ Wi
+l /C1½ ehi
+l/C0 1
+v ;ehi
+l
+N vðÞ /C138
+/C18/C19
+Þð 6Þ
+where f ðxÞ is an aggregator function as same as formula (3).Wi denote
+a trainable weight matrix andσ xðÞ =m a xð0, xÞ is a nonlinear activation
+function. The normalization function gxðÞ = x
+jjxjj2
+applies L2 normal-
+ization to the updated node embeddings, ensuring that the feature
+vector for each node has a unit Euclidean norm. Finally, we get the
+reconstructed featureehi
+L
+v 2 Rdi of omics i. The number of GraphSAGE
+decoder layers was set to two based on the results of an ablation study
+(Supplementary Fig. 1a).
+Reconstruction loss
+To guarantee the latent representation appropriately encode and
+preserve the information of expression features from all the omics, we
+enforced that different omic features can be recover through the
+SAGEConv decoder. We applied the reconstruction loss to maximize
+the similarity between the output of the decoder and the principal
+components of each omics. Assuming exiv
+2 Rdi is principal compo-
+nents of omics i for node v, which is the input to the SAGEConv
+encoder, the reconstruction feature output by the SAGEConv decoder
+Article https://doi.org/10.1038/s41467-026-70821-5
+Nature Communications|         (2026) 17:2876 14
+
+
+
+=== PAGE 15 ===
+15 ===
+is ehi
+L
+v 2 Rdi . The target is to minimize the difference betweenehi
+L
+v and
+exiv
+. Therefore, objective function of the reconstruction loss is:
+Lrecon =
+XI
+i =1
+αi
+XN
+v =1
+exiv
+/C0 ehi
+L
+v
+/C13/C13/C13/C13
+/C13/C13/C13/C13
+2
+F
+ð7Þ
+where I represents the number of omics,αi is the weight factor used to
+adjust the contribution of modalityi,a n dN represents the number of
+spots in the section, also referring to the number of nodes in the spatial
+neighboring graph. SMART allows the adjustment ofα to meet possi-
+ble requirements on depending more on one or two omics. In our
+experiments, we consistently setα to 1. During training, the model will
+try to minimize the reconstruction loss Lrecon.
+Triplet construction
+The spatial neighboring graph is only based on spatial structure and
+neglect the relationships among spots (for example, spots in the same
+type) in relatively long distance. Therefore, we adjust the weight in the
+graph aggregation using metric learning based on the relationship of
+omic features. We construct triplets, including anchor points, positive
+points, and negative points among omic features, and regulate the
+graph aggregation using triplet loss.
+To construct the triplets according to omic feature relationships, we
+calculate the Euclidean distance between the principal components of
+each omics. For each spot, we select the topk nearest neighbors to form
+the nearest neighboring set (wherek i ss e tt o3b yd e f a u l t ) .I fs p o tja n d
+spot i are mutually in the nearest neighbor set of each other, then spoti
+and j serve as the anchor sampleai and positive samplepi.T h en e g a t i v e
+samplen1 is chosen from them × r farthest set of spoti,w h e r em is the
+number of the total spots r is a ratio set to 0.6 by default. For each omics,
+a set of triplets Ttri = f a1, p1, n1
+/C0/C1
+, a2, p2, n2
+/C0/C1
+, /C1/C1/C1/C1/C1/C1 , as , ps , ns
+/C0/C1
+g, s
+represents the number of triples in the triplet set in this modality.
+Triplet loss
+To enable the adjustment of graph aggregation and uni ﬁed repre-
+sentation according to features, we apply triplet loss in metric learning,
+speciﬁcally using the features’ relationship represented by triplet. Based
+on the triplet set Ttri
+i = f a1, p1, n1
+/C0/C1
+, a2, p2, n2
+/C0/C1
+, /C1/C1/C1/C1/C1/C1 , asi
+, psi
+, nsi
+/C16/C17
+g in
+omics i, we try to ensure that the representation of anchor spots is
+similar to the positive spots and different from the negative spots at the
+same time. The objective function of triplet loss is given by the following
+equation:
+Ltriplet =
+XI
+i =1
+αi /C1 1
+si
+Xsi
+a, p,nðÞ 2 Ttri
+i
+max Za /C0 Zp
+/C13/C13/C13
+/C13/C13/C13
+2
+F
+/C0 Za /C0 Zn
+/C13/C13 /C13/C13 2
+F + τ,0
+/C18/C19
+ð8Þ
+where I represents the number of modalities, αi is the weight factor
+used to adjust the contribution of modalityi, Z is the latent embedded
+representation, and τ (default 1.0) is the margin used to enforce the
+distance between positive and negative pairs. SMART allows the
+adjustment ofα to meet possible requirements on depending more on
+one or two omics. In our experiments, we consistently setα to 1. During
+training, the object is to minimize the triplet loss Ltriplet.
+Model training of SMART
+To obtain a better uni ﬁed representation of spatial multi-omics,
+SMART includes spatial information and multi-omic relationships
+using the reconstruction loss and triplet loss. The model is trained by
+minimizing overall loss function as follows:
+L = λLrecon +1 /C0 λðÞ Ltriplet ð9Þ
+where Lrecon is the reconstruction loss described in Eq. ( 7)a n d
+Ltriplet is the triplet loss described in Eq. ( 8), λ represents the
+weighting coefﬁcient for the reconstruction loss in the overall loss
+function. It takes a value between 0 and 1, and is typically set to 0.5,
+assigning equal importance to the reconstruction loss and the
+triplet loss.
+The model was trained using the Adam optimizer, with training
+parameters adjusted for different datasets. However, the batch size
+was consistently set to one graph. To prevent the model from over-
+ﬁtting expression features while neglecting spatial structure, we
+implemented an early stopping strategy based on the slope of the loss
+functions. Speciﬁcally, training was automatically terminated when the
+rate of change (slope) of either the reconstruction loss or the triplet
+loss fell below a prede ﬁned threshold of 0.0001. This approach
+ensures that the model does not excessively optimize expression
+features at the expense of spatial structure in pursuit of lower recon-
+struction loss, nor does it overemphasize similarity in expression
+values via the triplet loss. The training process was conducted on a
+single NVIDIA RTX 3090Ti GPU using the PyTorch and PyTorch Geo-
+metric frameworks.
+The SMART-MS framework and training
+To integrate multi-sections spatial multi-omics data and map the cel-
+lular features from different sections into a common latent space,
+capturing the biological heterogeneity shared across tissue sections,
+we developed the SMART-MS model, speci ﬁcally designed for multi-
+sections spatial multi-omics data. SMART-MS follows the design prin-
+ciples of SMART, with the addition of modules for multi-sections data
+integration, batch effect correction, and cross-section spatial neighbor
+graph construction. The training process remains consistent with that
+of SMART.
+Multi-sections data integration
+In a spatial multi-omics dataset, assuming there aret sections of multi-
+omics data, for section i and modality j,t h er a wi n p u td a t ai s
+Xi
+j 2 Rmi × ni
+j .H e r e mi represents the number of spots in the tissue
+section i, while ni
+j corresponds to the eigenvalues of modalityj in the
+tissue sectioni.T h eﬁnal matrix obtained by integrating all sections for
+modality j can be represented as Xj 2 Rð
+Pt
+i =1 mi Þ × /C22Tt
+i =1 ni
+j ,w h e r ePt
+i =1 mi
+represents the sum of spots in all sections and /C22Tt
+i =1 ni
+j represents the
+number of intersections of features across sections. If modalityj is RNA
+or protein, the intersection of features typically refers to the inter-
+section of genes or ADTs. If modality j is ATAC, the intersection
+operation \ identiﬁes overlapping regions that are accessible in the
+chromatin in both datasets (i.e., peaks that appear in both datasets).
+Speciﬁcally, the intersection operation detects portions of peak
+regions from two ATAC-seq datasets that overlap, meaning that the
+peaks in both datasets cover the same genomic region.
+Batch effect correction
+For modality j, we apply PCA to the preprocessed data from multiple
+sections integration for dimensionality reduction, resulting in batch-
+effect-corrected input dataeXj 2 Rð
+Pt
+i =1 mi Þ × pj ,w h e r epj is the dimen-
+sion after dimensionality reduction. Next, we apply Harmony 49 to
+remove batch effects from the input data. Harmony removes batch
+effects by performing low-dimensional embedding and batch align-
+ment, eliminating differences between batches while preserving the
+biological variation in the data. It calculates batch differences and
+iteratively adjusts the spatial representation of samples, enabling
+samples from different batches to be reasonably aligned in a uni ﬁed
+latent space, thereby improving the accuracy of downstream analyses.
+Article https://doi.org/10.1038/s41467-026-70821-5
+Nature Communications|         (2026) 17:2876 15
+
+
+
