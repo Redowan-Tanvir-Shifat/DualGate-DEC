@@ -243,12 +243,12 @@ The diagram below illustrates the complete data lifecycle, forward passes, and t
 | **Input (Level 1 - B)** | `x_dist` | $\mathbf{Z}_{\text{dist}}$ | $(N \times 64)$, torch.float32 | Spatial neighborhood context from Step 3 |
 | **Module (Level 1)** | `self.fusion_layer1` | `GatedAttentionFusion` | `nn.Module` ($d=64$) | Intra-modality spatial boundary gate |
 | ↳ *Gate Formulation* | `gate_sp` | $\mathbf{g}_{\text{spatial}}$ | $(N \times 64) \in (0, 1)$ | $\sigma(\mathbf{W}_{\text{sp}} [\mathbf{Z}_{\text{sim}} \,\|\, \mathbf{Z}_{\text{dist}}] + \mathbf{b}_{\text{sp}})$ |
-| ↳ *Fused Manifold* | `fused` / `fused_z` | $\mathbf{Z}_{\text{fused}}$ | $(N \times 64)$, torch.float32 | $\mathbf{W}_{\text{proj1}} (\mathbf{g}_{\text{sp}} \odot \mathbf{Z}_{\text{sim}} + (\mathbf{1}-\mathbf{g}_{\text{sp}}) \odot \mathbf{Z}_{\text{dist}}) + \mathbf{b}_{\text{proj1}}$ |
+| ↳ *Fused Manifold* | `fused` / `fused_z` | $\mathbf{Z}_{\text{fused}}$ | $(N \times 64)$, torch.float32 | $\mathbf{W}_{\text{out1}} (\mathbf{g}_{\text{sp}} \odot \mathbf{Z}_{\text{sim}} + (\mathbf{1}-\mathbf{g}_{\text{sp}}) \odot \mathbf{Z}_{\text{dist}}) + \mathbf{b}_{\text{out1}}$ |
 | **Input (Level 2 - A)** | `fused` | $\mathbf{Z}_{\text{fused}}$ | $(N \times 64)$, torch.float32 | Spatially gated transcriptomic manifold |
 | **Input (Level 2 - B)** | `pro` | $\mathbf{Z}_{\text{pro}}$ | $(N \times 64)$, torch.float32 | Auxiliary omics embedding from Step 3 |
 | **Module (Level 2)** | `self.fusion_layer2` | `GatedAttentionFusion` | `nn.Module` ($d=64$) | Cross-omics modality gate |
 | ↳ *Gate Formulation* | `gate_mod` | $\mathbf{g}_{\text{modality}}$ | $(N \times 64) \in (0, 1)$ | $\sigma(\mathbf{W}_{\text{mod}} [\mathbf{Z}_{\text{fused}} \,\|\, \mathbf{Z}_{\text{pro}}] + \mathbf{b}_{\text{mod}})$ |
-| ↳ *Unified Manifold* | `fused_pro` | $\mathbf{Z}_{\text{final}}$ | $(N \times 64)$, torch.float32 | $\mathbf{W}_{\text{proj2}} (\mathbf{g}_{\text{mod}} \odot \mathbf{Z}_{\text{fused}} + (\mathbf{1}-\mathbf{g}_{\text{mod}}) \odot \mathbf{Z}_{\text{pro}}) + \mathbf{b}_{\text{proj2}}$ |
+| ↳ *Unified Manifold* | `fused_pro` | $\mathbf{Z}_{\text{final}}$ | $(N \times 64)$, torch.float32 | $\mathbf{W}_{\text{out2}} (\mathbf{g}_{\text{mod}} \odot \mathbf{Z}_{\text{fused}} + (\mathbf{1}-\mathbf{g}_{\text{mod}}) \odot \mathbf{Z}_{\text{pro}}) + \mathbf{b}_{\text{out2}}$ |
 | **Output (Gate 1)** | `gate_spatial` / `gate_sp` | $\mathbf{g}_{\text{spatial}}$ | $(N \times 64) \in (0, 1)$ | Spatial attention gate (high at borders, low in cores) |
 | **Output (Gate 2)** | `gate_modality` / `gate_mod`| $\mathbf{g}_{\text{modality}}$ | $(N \times 64) \in (0, 1)$ | Modality balance gate (shields noisy auxiliary omics) |
 | **Output (Fused)** | `fused_pro` | $\mathbf{Z}_{\text{final}}$ | $(N \times 64)$, torch.float32 | Final unified multi-omics latent embedding |
