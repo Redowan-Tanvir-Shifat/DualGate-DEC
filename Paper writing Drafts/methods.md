@@ -18,7 +18,7 @@ Unlike conventional autoencoder workflows that apply passive, decoupled clusteri
 
 ### 2.2 Spatial Multi-Omics Benchmark Datasets
 
-To evaluate the generalizability and domain identification accuracy of DualGate-DEC, we benchmarked the framework on six public spatial multi-omics datasets spanning two distinct platforms: spatial transcriptome–proteome co-profiling (Spatial CITE-seq; Long *et al.*, 2024) and spatial epigenome–transcriptome co-profiling (MISAR-seq; Yan *et al.*, 2023). Across all datasets, each spot couples high-dimensional molecular profiles with physical 2D spatial coordinates $(x, y)$, providing the physical geometric context needed for spatial graph and neighborhood modeling.
+To evaluate the generalizability and domain identification accuracy of DualGate-DEC, we benchmarked the framework on six public spatial multi-omics datasets spanning two distinct platforms: spatial transcriptome–proteome co-profiling (Spatial CITE-seq; Long *et al.*, 2024) and spatial epigenome–transcriptome co-profiling (MISAR-seq; Zhang *et al.*, 2023). Across all datasets, each spot couples high-dimensional molecular profiles with physical 2D spatial coordinates $(x, y)$, providing the physical geometric context needed for spatial graph and neighborhood modeling.
 
 The first benchmark series comprises two adult human lymph node sections (**10x Human Lymph Node A1 and D1**), which co-profile whole-transcriptome mRNA with 17 cell-surface antibodies (ADTs) against pathologist-annotated histological ground truth. The second series profiles developing mammalian brain architecture across four embryonic time points (**Mouse Brain E11, E13, E15, and E18**), simultaneously measuring RNA expression and chromatin accessibility (ATAC) mapped to reference anatomical brain structures. Key characteristics, spatial coordinate formats, and references for all six datasets are summarized in **Table 1**.
 
@@ -30,10 +30,10 @@ The first benchmark series comprises two adult human lymph node sections (**10x 
 | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
 | **10x Human Lymph Node A1** | Spatial CITE-seq (Visium) | Long *et al.* (2024) | Human Lymph Node | RNA + Proteomics (17 ADTs) | Array coordinates $(x, y)$ | 3,484 | Pathologist histological review | 10 |
 | **10x Human Lymph Node D1** | Spatial CITE-seq (Visium) | Long *et al.* (2024) | Human Lymph Node | RNA + Proteomics (17 ADTs) | Array coordinates $(x, y)$ | 3,359 | Pathologist histological review | 11 |
-| **Mouse Brain E11_S1** | MISAR-seq / Stereo-seq | Yan *et al.* (2023) | Mouse Embryo Brain (E11) | RNA + Epigenomics (ATAC) | Physical microfluidic $(x, y)$ | 1,263 | Embryonic anatomical atlas | 8 |
-| **Mouse Brain E13_S1** | MISAR-seq / Stereo-seq | Yan *et al.* (2023) | Mouse Embryo Brain (E13) | RNA + Epigenomics (ATAC) | Physical microfluidic $(x, y)$ | 1,777 | Embryonic anatomical atlas | 12 |
-| **Mouse Brain E15_S1** | Stereo-seq / MISAR-seq | Yan *et al.* (2023) | Mouse Embryo Brain (E15) | RNA + Epigenomics (ATAC) | Physical microfluidic $(x, y)$ | 1,949 | Embryonic anatomical atlas | 12 |
-| **Mouse Brain E18_S1** | Stereo-seq / MISAR-seq | Yan *et al.* (2023) | Mouse Embryo Brain (E18) | RNA + Epigenomics (ATAC) | Physical microfluidic $(x, y)$ | 2,129 | Embryonic anatomical atlas | 14 |
+| **Mouse Brain E11_S1** | MISAR-seq / Stereo-seq | Zhang *et al.* (2023) | Mouse Embryo Brain (E11) | RNA + Epigenomics (ATAC) | Physical microfluidic $(x, y)$ | 1,263 | Embryonic anatomical atlas | 8 |
+| **Mouse Brain E13_S1** | MISAR-seq / Stereo-seq | Zhang *et al.* (2023) | Mouse Embryo Brain (E13) | RNA + Epigenomics (ATAC) | Physical microfluidic $(x, y)$ | 1,777 | Embryonic anatomical atlas | 12 |
+| **Mouse Brain E15_S1** | Stereo-seq / MISAR-seq | Zhang *et al.* (2023) | Mouse Embryo Brain (E15) | RNA + Epigenomics (ATAC) | Physical microfluidic $(x, y)$ | 1,949 | Embryonic anatomical atlas | 12 |
+| **Mouse Brain E18_S1** | Stereo-seq / MISAR-seq | Zhang *et al.* (2023) | Mouse Embryo Brain (E18) | RNA + Epigenomics (ATAC) | Physical microfluidic $(x, y)$ | 2,129 | Embryonic anatomical atlas | 14 |
 
 ---
 
