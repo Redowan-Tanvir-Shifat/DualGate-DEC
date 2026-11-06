@@ -1,0 +1,7 @@
+Method,Dataset,Num_Seeds,Time_per_Seed_s,Total_Dataset_Time_s,Formatted_Time_per_Seed,Formatted_Total_Time
+DualGate-DEC,10x_human_lymph_node_A1,9,109.10 ± 1.55,981.90,1m 49s,16m 21s
+DualGate-DEC,10x_human_lymph_node_D1,9,112.92 ± 2.61,1016.32,1m 52s,16m 56s
+DualGate-DEC,Mouse_Brain_E11_S1,9,38.34 ± 0.56,345.06,38.3s,5m 45s
+DualGate-DEC,Mouse_Brain_E13_S1,9,58.13 ± 0.53,523.16,58.1s,8m 43s
+DualGate-DEC,Mouse_Brain_E15_S1,9,61.92 ± 0.72,557.30,1m 01s,9m 17s
+DualGate-DEC,Mouse_Brain_E18_S1,9,71.53 ± 1.23,643.80,1m 11s,10m 43s
