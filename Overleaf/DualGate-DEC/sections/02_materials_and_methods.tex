@@ -1,0 +1,196 @@
+\begin{figure*}[t!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_overview}
+\caption{Schematic overview of the DualGate-DEC framework for spatial multi-omics domain identification. \textbf{(a)} Conceptual workflow: spatial transcriptomics, auxiliary omics (ADT or ATAC), and physical spot coordinates are transformed into three multi-view graph structures ($G_{\text{sim}}$, $G_{\text{dist}}$, and consensus $G_{\text{comm}}$) to delineate fine-grained spatial tissue domains. \textbf{(b)} Detailed end-to-end computational pipeline across nine sequential stages: (1) assay-aware preprocessing of multimodal profiles; (2) multi-view consensus graph construction; (3) tri-stream Dual-GCN encoder feature extraction; (4) hierarchical two-level spot-adaptive gated attention fusion ($g_{\text{spatial}}$ and $g_{\text{modality}}$); (5) decoupled multi-task reconstruction decoding; (6--7) Stage~1 representation pre-training followed by peak silhouette bridge handover ($\Theta \leftarrow \Theta^*(t_{\text{peak}})$) and cluster prototype seeding; (8) Stage~2 calibrated spatial Potts Markov Random Field consensus DEC fine-tuning; and (9) final outputs, including discrete domain annotations, spatial gating attention maps, denoised expression matrices, and compact multi-omics latent embeddings.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Materials and methods}\label{sec:methods}
+
+\subsection{Overview of the DualGate-DEC framework}\label{subsec:overview}
+
+DualGate-DEC is a fully unsupervised deep learning framework designed for spatial multi-omics integration and fine-grained spatial domain identification (Fig.~\ref{fig:overview}a). Given spatial transcriptomics profiles paired with auxiliary modalities---such as antibody-derived protein tags \citep[ADT;][]{long2024spatialglue} or chromatin accessibility \citep[ATAC;][]{jiang2023simultaneous}---alongside physical tissue coordinates, the framework unifies graph-based representation learning, hierarchical attention gating, and self-supervised deep embedding clustering. By explicitly coupling multi-modal representation learning with a spatially regularized clustering engine, DualGate-DEC discovers biologically meaningful tissue domains directly from complex spatial multi-omics landscapes.
+
+The first phase of the pipeline builds a harmonized, multi-modal latent representation (Fig.~\ref{fig:overview}b). Following assay-aware preprocessing tailored to each modality's noise characteristics, DualGate-DEC captures intercellular relationships through three complementary graph topologies: a gene expression similarity graph ($G_{\text{sim}}$), a physical spatial proximity graph ($G_{\text{dist}}$), and their consensus intersection ($G_{\text{comm}} = G_{\text{sim}} \cap G_{\text{dist}}$) to filter out spurious connections across tissue boundaries \citep{wang2026arise}. A tri-stream Dual-GCN encoder \citep{kipf2017semi} maps these graph topologies into decoupled latent representations. To merge these streams without arbitrary manual weighting, a two-level hierarchical spot-adaptive gated attention mechanism dynamically balances feature integration. The intra-modality gate evaluates whether each spot should maintain sharp transcriptional identity or adopt local spatial smoothing, while the cross-omics gate tunes the relative influence of the transcriptome versus the auxiliary modality. Decoupled multi-task decoders then reconstruct the multi-omic inputs using spatially informed latent representations \citep{hafiz2026spatial}, ensuring the latent space retains essential molecular signals without stream collapse.
+
+Unlike conventional autoencoder workflows that apply passive, post-hoc clustering (such as standard $k$-means, Mclust, or Leiden) as an afterthought, DualGate-DEC builds on recent advances in trainable spatial clustering \citep{azim2026trainable} and actively guides domain discovery through a calibrated two-stage Deep Embedding Clustering (DEC) protocol \citep{xie2016unsupervised} (Fig.~\ref{fig:overview}b). After representation pre-training in Stage~1, an unsupervised bridge handover restores the model parameters to the peak silhouette checkpoint ($\Theta^*$) and seeds DEC cluster prototypes ($\mu_k$) in the aligned latent manifold, preventing coordinate drift and late-epoch over-smoothing. In Stage~2, the network undergoes self-supervised DEC fine-tuning under a spatial Potts Markov Random Field (MRF) consensus prior \citep{wu1982potts,zhao2021bayesspace}. This Potts operator sharpens Student's $t$ soft cluster assignments by enforcing local neighborhood consensus, effectively eliminating isolated ``salt-and-pepper'' misclassifications while preserving fine anatomical borders. Overall, the pipeline delivers accurate spatial domain assignments, well-separated multi-omics latent embeddings, denoised expression profiles, and spot-level attention maps that reveal how spatial context and each omics modality contribute across tissue regions.
+
+\subsection{Spatial multi-omics benchmark datasets}\label{subsec:datasets}
+
+To evaluate the generalizability and domain identification accuracy of DualGate-DEC, we benchmarked the framework on six public spatial multi-omics datasets spanning two distinct platforms: spatial transcriptome--proteome co-profiling \citep[Spatial CITE-seq;][]{long2024spatialglue} and spatial epigenome--transcriptome co-profiling \citep[MISAR-seq;][]{jiang2023simultaneous}. Across all datasets, each spot couples high-dimensional molecular profiles with physical 2D spatial coordinates $(x, y)$, providing the physical geometric context needed for spatial graph and neighborhood modeling.
+
+\begin{table*}[t!]
+\centering
+\caption{Summary of spatial multi-omics benchmark datasets evaluated in this study.}
+\label{tab:datasets}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{1.8cm}l>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{1.85cm}r>{\raggedright\arraybackslash}p{1.8cm}r@{}}
+\toprule
+Dataset name & Platform / technology & Reference & Organism \& tissue & Measured modalities & Spatial coordinates ($S \in \mathbb{R}^{N \times 2}$) & Spots ($N$) & Ground truth annotation & Clusters ($K$) \\
+\midrule
+10x Human Lymph Node A1 & Spatial CITE-seq (Visium) & \citet{long2024spatialglue} & Human lymph node & RNA + Proteomics (31 ADTs) & Array coordinates $(x, y)$ & 3,484 & Pathologist histological review & 10 \\
+10x Human Lymph Node D1 & Spatial CITE-seq (Visium) & \citet{long2024spatialglue} & Human lymph node & RNA + Proteomics (31 ADTs) & Array coordinates $(x, y)$ & 3,359 & Pathologist histological review & 11 \\
+Mouse Brain E11\_S1 & MISAR-seq & \citet{jiang2023simultaneous} & Mouse embryo brain (E11) & RNA + Epigenomics (ATAC) & Physical microfluidic $(x, y)$ & 1,263 & Embryonic anatomical atlas & 8 \\
+Mouse Brain E13\_S1 & MISAR-seq & \citet{jiang2023simultaneous} & Mouse embryo brain (E13) & RNA + Epigenomics (ATAC) & Physical microfluidic $(x, y)$ & 1,777 & Embryonic anatomical atlas & 12 \\
+Mouse Brain E15\_S1 & MISAR-seq & \citet{jiang2023simultaneous} & Mouse embryo brain (E15) & RNA + Epigenomics (ATAC) & Physical microfluidic $(x, y)$ & 1,949 & Embryonic anatomical atlas & 12 \\
+Mouse Brain E18\_S1 & MISAR-seq & \citet{jiang2023simultaneous} & Mouse embryo brain (E18) & RNA + Epigenomics (ATAC) & Physical microfluidic $(x, y)$ & 2,129 & Embryonic anatomical atlas & 14 \\
+\botrule
+\end{tabular*}
+\end{table*}
+
+The first benchmark series comprises two adult human lymph node sections (10x Human Lymph Node A1 and D1), which co-profile whole-transcriptome mRNA with 31 cell-surface antibodies (ADTs) against pathologist-annotated histological ground truth. The second series profiles developing mammalian brain architecture across four embryonic time points (Mouse Brain E11, E13, E15, and E18), simultaneously measuring RNA expression and chromatin accessibility (ATAC) mapped to reference anatomical brain structures. Key characteristics, spatial coordinate formats, and references for all six datasets are summarized in Table~\ref{tab:datasets}.
+
+\subsection{Assay-aware multi-omics data preprocessing}\label{subsec:preprocessing}
+
+Different spatial multi-omics assays capture distinct biological signals with unique noise patterns. Spatial transcriptomics suffers from gene dropouts, antibody tags (ADTs) have background binding noise, and spatial ATAC-seq is extremely sparse. To handle these differences without distorting the data, DualGate-DEC applies an assay-specific preprocessing workflow tailored to each modality (Fig.~\ref{fig:overview}b). Complete mathematical formulations for these preprocessing steps are provided in Supplementary data (Eqs.~S1--S4).
+
+For the transcriptomic data, we first remove genes expressed in fewer than 10 spots to eliminate background noise. To focus on genes that define cell identities rather than common housekeeping functions, we select the top 3,000 highly variable genes (HVGs) using the Seurat v3 method \citep{stuart2019comprehensive}. We then normalize each spot to a total count of $10^4$ to remove sequencing depth differences, apply a $\log(1+x)$ transformation, and scale genes to zero mean and unit variance. This produces a standardized matrix $X_{\text{RNA}} \in \mathbb{R}^{N \times 3000}$, where $N$ is the number of spots, preventing high-abundance genes from dominating neural network message passing.
+
+For surface proteins in spatial CITE-seq data, simple library-size normalization fails because antibodies suffer from non-specific background binding. To fix this, we apply a zero-safe Centered Log-Ratio (CLR) transformation \citep{stoeckius2017simultaneous} to each spot:
+\begin{equation}
+\text{CLR}(x_{i, p}) = \ln\left(1 + \frac{x_{i, p}}{g(x_i) + \epsilon}\right)
+\end{equation}
+Here, $x_{i, p}$ is the count of protein $p$ in spot $i$, $g(x_i) = \exp\left(\frac{1}{P} \sum_{p=1}^P \ln(1 + x_{i, p})\right)$ is the geometric mean across all $P$ measured proteins ($P=31$ for ADT), and $\epsilon = 10^{-12}$ avoids division by zero. By comparing each antibody against the spot's own geometric background, CLR removes non-specific binding artifacts. After scaling, this yields a clean protein matrix $X_{\text{ADT}} \in \mathbb{R}^{N \times 31}$.
+
+For chromatin accessibility in spatial MISAR-seq data, peak matrices are extremely sparse ($>95\%$ zeros). We apply Term Frequency--Inverse Document Frequency (TF-IDF) transformation \citep{stuart2021single} to down-weight ubiquitous housekeeping peaks and highlight cell-type-specific regulatory regions. After cell normalization ($10^4$ counts) and $\log(1+x)$ scaling, Principal Component Analysis (PCA) reduces the peak space to the top 50 components. This yields an informative epigenomic matrix $X_{\text{ATAC}} \in \mathbb{R}^{N \times 50}$ that captures major epigenetic variations while filtering technical dropout noise.
+
+Together with the 2D spatial coordinates $S \in \mathbb{R}^{N \times 2}$ capturing spot positions $(x, y)$, the transcriptomic matrix $X_{\text{RNA}}$ and auxiliary matrix $X_{\text{aux}} \in \mathbb{R}^{N \times Q}$ (where $Q=31$ for ADT and $Q=50$ for ATAC) serve as the standardized inputs for graph construction.
+
+\subsection{Multi-view consensus graph and spatial topology construction}\label{subsec:graph}
+
+Cells in a tissue do not function in isolation; their biological states are shaped by both their molecular programs and local microenvironmental interactions. To model these relationships, DualGate-DEC transforms the preprocessed features into graph structures where nodes represent tissue spots and edges represent biological connections (Fig.~\ref{fig:overview}a, b). Detailed mathematical definitions for the multi-view graphs and spatial operator are provided in Supplementary data (Eqs.~S5--S9). Rather than relying on a single noisy graph, we construct three multi-view graphs to capture distinct spatial and molecular perspectives.
+
+First, we build the expression similarity graph $G_{\text{sim}} = (V, E_{\text{sim}})$ using the normalized transcriptomic matrix $X_{\text{RNA}}$, where $V$ is the set of $N$ tissue spots and $E_{\text{sim}}$ is the set of transcriptional similarity edges. We compute pairwise cosine similarity between all spots and identify the $k$-nearest neighbors ($k=15$) for each spot. To allow bidirectional information flow during graph convolution, we make the graph undirected by adding an edge if either spot is within the other's top-$k$ neighborhood. The resulting symmetric adjacency matrix $A_{\text{sim}} \in \{0, 1\}^{N \times N}$ connects spots that share similar transcriptional programs, regardless of where they are physically located.
+
+Second, we construct the physical spatial distance graph $G_{\text{dist}} = (V, E_{\text{dist}})$ using the 2D spatial coordinates $S \in \mathbb{R}^{N \times 2}$, where $E_{\text{dist}}$ is the set of spatial proximity edges. Using Euclidean distance, we connect each spot to its $k=15$ nearest physical neighbors on the tissue slide and symmetrize the connections. The resulting adjacency matrix $A_{\text{dist}} \in \{0, 1\}^{N \times N}$ captures local spatial context and tissue geometry.
+
+However, using either graph alone introduces severe biological errors. The expression graph $G_{\text{sim}}$ can connect distant spots on opposite sides of a tissue section, introducing long-range noise. Conversely, the spatial graph $G_{\text{dist}}$ forces connections between immediately adjacent spots even when they sit on opposite sides of a sharp tissue boundary (such as the border between brain cortical layers or tumor-stroma margins), causing cross-boundary feature leakage. To solve this, DualGate-DEC computes the consensus intersection graph $G_{\text{comm}} = (V, E_{\text{comm}}) = G_{\text{sim}} \cap G_{\text{dist}}$ with edge set $E_{\text{comm}} = E_{\text{sim}} \cap E_{\text{dist}}$ and binary adjacency matrix $A_{\text{comm}} \in \{0, 1\}^{N \times N}$ \citep{wang2026arise}.
+
+This strict edge intersection retains an edge between spot $i$ and spot $j$ \textit{if and only if} they are both physically adjacent in the tissue and transcriptomically similar. By filtering out unverified connections, $G_{\text{comm}}$ eliminates spurious cross-boundary edges and provides a high-confidence topological scaffold for multi-omics integration.
+
+Finally, to support spatial neighborhood consensus in Stage~2 clustering, we derive a row-stochastic Potts spatial operator $A_{\text{norm}}$ from the spatial distance graph:
+\begin{equation}
+A_{\text{norm}} = D^{-1}(A_{\text{dist}} + I_N)
+\end{equation}
+where $I_N \in \mathbb{R}^{N \times N}$ adds self-loops to preserve each spot's own identity, and $D$ is a diagonal degree matrix with $D_{ii} = 1 + \sum_j A_{\text{dist}, ij}$. Because each row of $A_{\text{norm}}$ sums to $1.0$, multiplying this operator by a matrix computes a weighted average of each spot's physical neighbors. This mathematical property allows DualGate-DEC to apply gentle Markov Random Field smoothing \citep{wu1982potts,zhao2021bayesspace} during clustering fine-tuning without distorting the scale of cluster probabilities.
+
+Together, $G_{\text{sim}}$, $G_{\text{dist}}$, $G_{\text{comm}}$, and $A_{\text{norm}}$ provide the complete topological foundation for the tri-stream graph neural network encoders.
+
+\subsection{Tri-stream Dual-GCN feature extraction}\label{subsec:encoder}
+
+Spatial transcriptomics profiles contain two distinct types of information: cell-type identity (which spots express the same molecular programs) and spatial microenvironmental context (which spots reside together in the same physical neighborhood). Forcing both signals through a single graph causes feature contamination---either blurring distinct tissue borders or introducing long-range technical noise. To resolve this, DualGate-DEC decouples feature extraction into a tri-stream Graph Convolutional Network (GCN) architecture (Fig.~\ref{fig:overview}b). Full layer-wise equations and matrix dimensions are detailed in Supplementary data (Eqs.~S10--S13). This design processes transcriptomic and auxiliary omics features along parallel, specialized message-passing pathways.
+
+Each GCN layer follows the standardized graph convolution formulation \citep{kipf2017semi}:
+\begin{equation}
+H^{(l+1)} = \sigma\left(\hat{A} H^{(l)} W^{(l)}\right)
+\end{equation}
+where $\hat{A} = \tilde{D}^{-\frac{1}{2}} \tilde{A} \tilde{D}^{-\frac{1}{2}}$ is the symmetrically normalized adjacency matrix with added self-loops ($\tilde{A} = A + I_N$ for a given adjacency matrix $A$), $\tilde{D}$ is its diagonal degree matrix with $\tilde{D}_{ii} = \sum_j \tilde{A}_{ij}$, $H^{(l)}$ is the node feature matrix at layer $l$ (with $H^{(0)}$ as the input feature matrix), $W^{(l)}$ is a learnable weight matrix, and $\sigma(\cdot)$ is an activation function. The hidden layers use Rectified Linear Unit (ReLU) activations, while the final output layers use linear projections to preserve the full dynamic range for downstream gated attention.
+
+The first two streams process the primary transcriptomic matrix $X_{\text{RNA}} \in \mathbb{R}^{N \times 3000}$. Unlike conventional pipelines that apply linear PCA compression to RNA, DualGate-DEC retains all 3,000 highly variable genes to preserve subtle expression nuances and rare cell-type markers. However, compressing 3,000 dimensions directly down to 64 in a single layer would create an aggressive information bottleneck. We therefore employ a two-layer hierarchical encoder ($3000 \to 512 \to 64$) that progressively abstracts complex gene co-expression patterns through an intermediate 512-dimensional representation:
+\begin{enumerate}
+\item \textbf{RNA expression similarity stream ($G_{\text{sim}}$):} Message passing along the symmetrically normalized adjacency $\hat{A}_{\text{sim}}$ aggregates features from transcriptionally similar cells across the tissue, capturing pure cell-type identity:
+\begin{equation}
+\begin{split}
+H_{\text{sim}} &= \text{ReLU}\left(\hat{A}_{\text{sim}} X_{\text{RNA}} W_{\text{RNA1}}\right), \\
+Z_{\text{sim}} &= \hat{A}_{\text{sim}} H_{\text{sim}} W_{\text{sim}}
+\end{split}
+\end{equation}
+where $W_{\text{RNA1}} \in \mathbb{R}^{3000 \times 512}$ and $W_{\text{sim}} \in \mathbb{R}^{512 \times 64}$ are learnable weight matrices, $H_{\text{sim}} \in \mathbb{R}^{N \times 512}$ is the intermediate hidden representation, and $Z_{\text{sim}} \in \mathbb{R}^{N \times 64}$ is the resulting expression embedding.
+
+\item \textbf{RNA spatial distance stream ($G_{\text{dist}}$):} Concurrently, message passing along the symmetrically normalized adjacency $\hat{A}_{\text{dist}}$ aggregates features from immediate physical neighbors, capturing local histological microenvironments and tissue geometry:
+\begin{equation}
+\begin{split}
+H_{\text{dist}} &= \text{ReLU}\left(\hat{A}_{\text{dist}} X_{\text{RNA}} W_{\text{RNA2}}\right), \\
+Z_{\text{dist}} &= \hat{A}_{\text{dist}} H_{\text{dist}} W_{\text{dist}}
+\end{split}
+\end{equation}
+where $W_{\text{RNA2}} \in \mathbb{R}^{3000 \times 512}$ and $W_{\text{dist}} \in \mathbb{R}^{512 \times 64}$ are learnable weight matrices, $H_{\text{dist}} \in \mathbb{R}^{N \times 512}$ is the intermediate hidden representation, and $Z_{\text{dist}} \in \mathbb{R}^{N \times 64}$ is the resulting spatial embedding.
+\end{enumerate}
+
+In contrast, the third stream encodes the auxiliary omics matrix $X_{\text{aux}} \in \mathbb{R}^{N \times Q}$ (where $Q=31$ for CITE-seq ADT proteins or $Q=50$ for MISAR-seq ATAC components). Because auxiliary features are already compact and low-dimensional, an intermediate compression layer is unnecessary and would risk over-parameterization and graph over-smoothing. DualGate-DEC therefore uses a single-layer GCN ($Q \to 64$) that directly maps auxiliary features into the shared latent space over the symmetrically normalized consensus graph adjacency $\hat{A}_{\text{comm}}$:
+\begin{equation}
+Z_{\text{aux}} = \hat{A}_{\text{comm}} X_{\text{aux}} W_{\text{aux}}
+\end{equation}
+where $W_{\text{aux}} \in \mathbb{R}^{Q \times 64}$, generating the auxiliary embedding $Z_{\text{aux}} \in \mathbb{R}^{N \times 64}$. Propagating auxiliary features exclusively along consensus edges ties the auxiliary omics directly to the verified spatial-transcriptomic scaffold, preventing unconstrained proteomic or epigenomic noise from bleeding across biological boundaries.
+
+By mapping all three heterogeneous data streams into a shared 64-dimensional latent space ($Z_{\text{sim}}$, $Z_{\text{dist}}$, and $Z_{\text{aux}} \in \mathbb{R}^{N \times 64}$), the tri-stream encoder establishes geometrically aligned representations that are ready for adaptive cross-modal integration.
+
+\subsection{Hierarchical spot-adaptive gated attention fusion}\label{subsec:fusion}
+
+Spatial multi-omics tissues impose three competing structural demands across regions: (i) intra-domain homogeneity, where expansive compartments such as cortical layers or lymphoid follicles suffer from transcriptomic dropout and benefit from spatial smoothing ($Z_{\text{dist}}$); (ii) sharp anatomical boundaries, where adjacent spots along histological borders belong to distinct cell states and must preserve transcriptional identity ($Z_{\text{sim}}$) to prevent cross-boundary blurring; and (iii) modality discordance, where auxiliary proteomic (ADT) or epigenomic (ATAC) profiles resolve subtypes that are indistinct in mRNA space alone. Static concatenation or global scalar averaging enforces an inflexible, slide-wide trade-off across these regimes. To adaptively balance molecular and spatial evidence at single-spot resolution, DualGate-DEC employs a two-level spot-adaptive gated attention fusion module (Fig.~\ref{fig:overview}b). Full derivations and geometric properties are provided in Supplementary Note~1 (Eqs.~S14--S19).
+
+\textbf{Level 1: Intra-modality spatial boundary gate.} Given the RNA similarity embedding $Z_{\text{sim}} \in \mathbb{R}^{N \times d}$ and spatial distance embedding $Z_{\text{dist}} \in \mathbb{R}^{N \times d}$ ($d = 64$), the first fusion layer computes a continuous, feature-wise gate $g_{\text{spatial}, i} \in (0, 1)^d$ for each spot $i \in \{1, \dots, N\}$:
+\begin{equation}
+g_{\text{spatial}, i} = \sigma\left( W_{g1} [z_{\text{sim}, i} \parallel z_{\text{dist}, i}] + b_{g1} \right)
+\end{equation}
+where $W_{g1} \in \mathbb{R}^{d \times 2d}$ and $b_{g1} \in \mathbb{R}^d$ are learnable parameters, $[\cdot \parallel \cdot]$ denotes vector concatenation, and $\sigma(\cdot)$ is the element-wise logistic sigmoid. The gated blend is then refined through a linear output projection $(W_{o1} \in \mathbb{R}^{d \times d}, b_{o1} \in \mathbb{R}^d)$ to yield the fused transcriptomic representation $z_{\text{fused}, i} \in \mathbb{R}^d$:
+\begin{equation}
+\begin{split}
+z_{\text{fused}, i} = W_{o1} \Big( & g_{\text{spatial}, i} \odot z_{\text{sim}, i} \\
+& + (\mathbf{1} - g_{\text{spatial}, i}) \odot z_{\text{dist}, i} \Big) + b_{o1}
+\end{split}
+\end{equation}
+where $\odot$ denotes the Hadamard product and $\mathbf{1} \in \mathbb{R}^d$ is an all-ones vector. Here, $W_{o1}$ lifts the representation beyond the axis-aligned convex hull of $z_{\text{sim}, i}$ and $z_{\text{dist}, i}$, enabling cross-channel manifold rotations (Supplementary Note~1).
+
+\textbf{Level 2: Cross-omics modality gate.} Given the Level~1 RNA core $Z_{\text{fused}} \in \mathbb{R}^{N \times d}$ and the auxiliary omics embedding $Z_{\text{aux}} \in \mathbb{R}^{N \times d}$ learned on $G_{\text{comm}}$, a second spot-adaptive gate $g_{\text{modality}, i} \in (0, 1)^d$ regulates cross-modal integration:
+\begin{align}
+g_{\text{modality}, i} &= \sigma\left( W_{g2} [z_{\text{fused}, i} \parallel z_{\text{aux}, i}] + b_{g2} \right) \\
+z_{\text{final}, i} &= W_{o2} \Big( g_{\text{modality}, i} \odot z_{\text{fused}, i} \nonumber \\
+&\qquad\qquad + (\mathbf{1} - g_{\text{modality}, i}) \odot z_{\text{aux}, i} \Big) + b_{o2}
+\end{align}
+where $W_{g2} \in \mathbb{R}^{d \times 2d}$, $W_{o2} \in \mathbb{R}^{d \times d}$, and $b_{g2}, b_{o2} \in \mathbb{R}^d$ are trainable parameters. Stacking $z_{\text{final}, i}$ row-wise produces the unified multi-omics embedding $Z_{\text{final}} \in \mathbb{R}^{N \times d}$ used for downstream clustering and joint reconstruction.
+
+\subsection{Decoupled multi-task reconstruction decoders}\label{subsec:decoders}
+
+Spatial multi-omics inputs exhibit an acute dimensionality asymmetry between transcriptomics ($G = 3000$ highly variable genes) and auxiliary modalities ($Q \ll G$, with $Q = 31$ for CLR-normalized ADT proteins and $Q = 50$ for PCA-reduced ATAC components). When an autoencoder reconstructs only the concatenated matrix $[X_{\text{RNA}} \parallel X_{\text{aux}}]$, transcriptomic residuals dominate $98.36\%$--$98.98\%$ of the combined error signal (Supplementary Note~1, Section S1.5), risking collapse of $Z_{\text{aux}}$ and leaving the individual RNA streams ($Z_{\text{sim}}, Z_{\text{dist}}$) without direct supervision.
+
+To prevent branch collapse while aligning all modalities in a shared, spatially informed reconstruction basis \citep{hafiz2026spatial}, DualGate-DEC routes four decoupled reconstruction pathways---joint ($\hat{X}_{\text{joint}}$), auxiliary ($\hat{X}_{\text{aux}}$), and weight-tied RNA similarity and spatial heads ($\hat{X}_{\text{sim}}, \hat{X}_{\text{dist}}$)---through a shared $512$-dimensional ReLU hidden dictionary layer (Fig.~\ref{fig:overview}b). Weight tying between $\hat{X}_{\text{sim}}$ and $\hat{X}_{\text{dist}}$ constrains both RNA branches to map onto an identical canonical gene-expression manifold prior to Level~1 fusion. Complete layer equations and dimensions are provided in Supplementary Note~1 (Eqs.~S20--S24).
+
+\subsection{Spatial Potts MRF deep embedding clustering}\label{subsec:dec}
+
+Classical centroid clustering such as $k$-means relies on non-differentiable hard assignments that prevent end-to-end latent refinement and ignore tissue geometry, often producing fragmented (``salt-and-pepper'') domain predictions. To jointly compact the latent manifold and enforce contiguous tissue organization, DualGate-DEC builds on trainable spatial clustering \citep{azim2026trainable} and couples Deep Embedding Clustering (DEC) \citep{xie2016unsupervised} with a Spatial Potts Markov Random Field (MRF) consensus prior \citep{wu1982potts,zhao2021bayesspace} (Fig.~\ref{fig:overview}b). Complete statistical-physics derivations are provided in Supplementary Note~1 (Eqs.~S25--S30).
+
+\textbf{Soft assignment and frequency-balanced DEC sharpening.} Given $Z = Z_{\text{final}} \in \mathbb{R}^{N \times d}$ and $K$ learnable cluster prototypes $M = [\mu_1, \dots, \mu_K]^T \in \mathbb{R}^{K \times d}$, the soft probability $q_{ik}$ assigning spot $i$ to cluster $k$ is modeled via a Student's $t$-kernel with $\alpha = 1.0$:
+\begin{equation}
+q_{ik} = \frac{\left( 1 + \|z_i - \mu_k\|_2^2 \right)^{-1}}{\sum_{k'=1}^K \left( 1 + \|z_i - \mu_{k'}\|_2^2 \right)^{-1} + 10^{-12}}
+\end{equation}
+To sharpen high-confidence assignments while preventing dominant clusters from absorbing rare micro-domains, we compute the frequency-normalized auxiliary target matrix $P_{\text{dec}} \in \mathbb{R}^{N \times K}$:
+\begin{equation}
+\begin{split}
+p_{\text{dec}, ik} &= \frac{q_{ik}^2 / f_k}{\sum_{k'=1}^K \left( q_{ik'}^2 / f_{k'} \right) + 10^{-12}}, \\
+f_k &= \sum_{i=1}^N q_{ik} + 10^{-12}
+\end{split}
+\end{equation}
+
+\textbf{Spatial Potts MRF consensus modulation.} Using the row-stochastic spatial transition operator $A_{\text{norm}} = (D + 10^{-12} I_N)^{-1}(A_{\text{dist}} + I_N)$ defined in Section~\ref{subsec:graph}, we compute the local neighborhood consensus matrix $C = A_{\text{norm}} Q_{\text{soft}} \in \mathbb{R}^{N \times K}$ (where $Q_{\text{soft}} = [q_{ik}] \in \mathbb{R}^{N \times K}$). Exponentially modulating $P_{\text{dec}}$ by $C$ and renormalizing across clusters yields the spatially regularized target distribution $P_{\text{final}} \in \mathbb{R}^{N \times K}$:
+\begin{equation}
+p_{\text{final}, ik} = \frac{p_{\text{dec}, ik} \exp\left( \lambda_{\text{spatial}} C_{ik} \right)}{\sum_{k'=1}^K p_{\text{dec}, ik'} \exp\left( \lambda_{\text{spatial}} C_{ik'} \right) + 10^{-12}}
+\end{equation}
+where $\lambda_{\text{spatial}} = 0.15$ enforces local spatial consensus without overriding sharp molecular boundaries.
+
+\subsection{Two-stage training objective and peak silhouette bridge}\label{subsec:training}
+
+DualGate-DEC is trained over a calibrated $180$-epoch two-stage curriculum comprising representation pre-training followed by spatial Potts DEC fine-tuning, linked via a Silhouette-guided checkpoint handover (Fig.~\ref{fig:overview}b). Expanded loss equations, gradient bounds, hyperparameter schedules, and the full training algorithm are provided in Supplementary Note~1 (Eqs.~S31--S47, Table~S1, Algorithm~S1).
+
+\textbf{Stage 1: Representation pre-training ($1 \le t \le 80$).} During pre-training over the encoder, fusion, and decoder parameters $\Theta_1$, the model minimizes:
+\begin{equation}
+\begin{split}
+\mathcal{L}_{\text{total}}^{\text{pre}}(\Theta_1) &= \beta_{\text{pre}}\,\mathcal{L}_{\text{multi-rec}} + \gamma\,\mathcal{L}_{\text{spatial}} \\
+&\quad + \delta\,\mathcal{L}_{\text{reg}}(\Theta_1)
+\end{split}
+\end{equation}
+where $\mathcal{L}_{\text{multi-rec}} = \mathcal{L}_{\text{rec}} + \mathcal{L}_{\text{sim}} + \mathcal{L}_{\text{dist}} + \mathcal{L}_{\text{aux}}$ sums the four Mean Squared Error (MSE) reconstruction losses, $\mathcal{L}_{\text{spatial}}$ is the pairwise cosine-sigmoid spatial coherence loss on $Z_{\text{fused}}$, and $\mathcal{L}_{\text{reg}}$ applies elastic-net ($L_1/L_2$) regularization. Because prolonged MSE training can over-smooth cluster separability (\textit{checkpoint decay}), Stage~1 tracks epoch-wise Silhouette scores and, after epoch $80$, executes a Peak Silhouette Bridge Handover: parameters rewind to the peak-Silhouette checkpoint $\Theta_1^*$, cluster prototypes $M$ are initialized via $20$-restart $k$-means on $Z_{\text{final}}^*$, and the Adam optimizer is reset for fine-tuning.
+
+\textbf{Stage 2: Spatial Potts DEC fine-tuning ($81 \le t \le 180$).} During fine-tuning over $\Theta_2 = \Theta_1 \cup \{M\}$, the spatial Potts Kullback--Leibler divergence $\mathcal{L}_{\text{KL}}(Q_{\text{soft}} \parallel P_{\text{final}})$ is activated while the reconstruction weight is attenuated by $80\%$ ($\beta_{\text{ft}} = 5.0$) so clustering gradients can sharpen domain boundaries without destabilizing the biological manifold (Supplementary Note~1, Eq.~S40):
+\begin{equation}
+\begin{split}
+\mathcal{L}_{\text{total}}^{\text{ft}}(\Theta_2) &= \beta_{\text{ft}}\,\mathcal{L}_{\text{multi-rec}} + \gamma\,\mathcal{L}_{\text{spatial}} \\
+&\quad + \delta\,\mathcal{L}_{\text{reg}}(\Theta_2) + \lambda_{\text{dec}}\,\mathcal{L}_{\text{KL}}(Q_{\text{soft}} \parallel P_{\text{final}})
+\end{split}
+\end{equation}
+Every $5$ epochs, $P_{\text{final}}$ is updated asynchronously with stopped gradients to prevent circular EM oscillations. At each epoch, dual-cluster Silhouette competition selects between soft DEC assignments and latent $k$-means, and the global best checkpoint across all $180$ epochs is restored at convergence. Complete hyperparameter schedules and optimizer settings are summarized in Supplementary Note~1 (Table~S1).
+
+\subsection{Quantitative evaluation metrics}\label{subsec:metrics}
+
+We evaluate the clustering performance of DualGate-DEC and all baseline methods using five complementary metrics. When ground-truth tissue annotations are available, we measure partition agreement using the Adjusted Rand Index (ARI) \citep{hubert1985comparing}, Normalized Mutual Information (NMI) \citep{strehl2002cluster}, and Adjusted Mutual Information (AMI) \citep{vinh2010information}: ARI assesses pairwise co-assignment agreement adjusted for chance, NMI measures shared information normalized by arithmetic-mean Shannon entropy, and AMI corrects mutual information for expected chance agreement across varying cluster counts. To evaluate unsupervised cluster compactness and separation in the final latent embedding $Z_{\text{final}}$---and to guide internal checkpoint selection during Stage~1, the Peak Silhouette Bridge Handover, and Stage~2 dual-cluster Silhouette competition---we use the Silhouette Coefficient (SC) \citep{rousseeuw1987silhouettes} and Davies--Bouldin Index (DBI) \citep{davies1979cluster}. Higher values indicate superior performance for ARI, NMI, AMI, and SC, whereas lower values indicate better cluster separation for DBI. Complete mathematical formulations and a summary comparison for all five metrics are provided in Supplementary Note~1 (Eqs.~S48--S52, Table~S2).

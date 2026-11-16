@@ -1,17 +1,15 @@
-# 3.1 Ablation Studies 
-
-### 3.1.1 Ablation Study
+## 3.1 Ablation Study
 
 To evaluate the contribution of each component in DualGate-DEC, we performed a controlled ablation study across all spatial multi-omics benchmark datasets. All variants were evaluated in a fully unsupervised manner: ground-truth labels were used only for *post hoc* metric calculation and were never used during feature learning, neighbor aggregation, or model selection. Unless otherwise noted, all variants use the same preprocessing pipeline, graph construction ($k=15$), latent dimension ($d=64$), and training settings so that differences in performance reflect architectural choices rather than implementation differences. Each variant was run across nine independent random seeds to evaluate stability, with results reported as the mean ± standard deviation.
 
-To provide focused comparisons across both platforms, we report detailed results for two representative benchmarks in the main text: **Human Lymph Node D1** (**Table 3.1a**; spatial transcriptome–proteome co-profiling) and **Mouse Embryo Brain E18_S1** (**Table 3.1b**; spatial epigenome–transcriptome co-profiling). Complete ablation results across all six datasets are provided in the Supplementary Material (Supplementary Tables S1–S6).
+To provide focused comparisons across both platforms, we report detailed results for two representative benchmarks in the main text: Human Lymph Node D1 (**Table 2a**; spatial transcriptome–proteome co-profiling) and Mouse Embryo Brain E18_S1 (**Table 2b**; spatial epigenome–transcriptome co-profiling). Complete ablation results across all six datasets are provided in **Supplementary Note 2 (Supplementary Tables S3–S8)**.
 
 ---
 
-#### Table 3.1a: Ablation study on 10x Human Lymph Node D1 (RNA + ADT)
+#### Table 2a: Ablation study on 10x Human Lymph Node D1 (RNA + ADT)
 
 
-| Ablation Configuration | ARI ↑ | NMI ↑ | AMI ↑ | Sil ↑ | DBI ↓ |
+| Ablation Configuration | ARI ↑ | NMI ↑ | AMI ↑ | SC ↑ | DBI ↓ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Full Model (Proposed)** | **0.3334 ± 0.0157** | **0.3843 ± 0.0088** | **0.3789 ± 0.0088** | 0.3354 ± 0.0150 | 0.9129 ± 0.0726 |
 | **1-Layer Encoder** | 0.2600 ± 0.0172 | 0.3679 ± 0.0086 | 0.3626 ± 0.0086 | 0.3169 ± 0.0087 | 0.9562 ± 0.0259 |
@@ -24,10 +22,10 @@ To provide focused comparisons across both platforms, we report detailed results
 
 ---
 
-#### Table 3.1b: Ablation study on Mouse Embryo Brain E18_S1 (RNA + ATAC)
+#### Table 2b: Ablation study on Mouse Embryo Brain E18_S1 (RNA + ATAC)
 
 
-| Ablation Configuration | ARI ↑ | NMI ↑ | AMI ↑ | Sil ↑ | DBI ↓ |
+| Ablation Configuration | ARI ↑ | NMI ↑ | AMI ↑ | SC ↑ | DBI ↓ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Full Model (Proposed)** | **0.4888 ± 0.0179** | 0.5909 ± 0.0068 | 0.5833 ± 0.0069 | **0.2283 ± 0.0071** | 1.3680 ± 0.0714 |
 | **1-Layer Encoder** | 0.4883 ± 0.0502 | **0.6032 ± 0.0086** | **0.5959 ± 0.0087** | 0.2187 ± 0.0113 | 1.5153 ± 0.0981 |
@@ -40,14 +38,14 @@ To provide focused comparisons across both platforms, we report detailed results
 
 ---
 
-Across all six benchmark datasets, removing either the reconstruction loss causes the largest drop in clustering accuracy. This confirms that reconstructing features preserves biological signal, while spatial regularization keeps tissue regions smooth and connected. While simpler models like a single-layer encoder or linear fusion perform reasonably on uniform tissue layers, they struggle on more heterogeneous tissues. We selected the **Full Model** as our default setting because it achieves the highest overall accuracy (macro-average ARI of $0.4001 \pm 0.1131$) and provides the most reliable clustering across both multi-omics platforms.
+Across all six benchmark datasets, removing either the reconstruction loss or spatial regularization causes the largest drop in clustering accuracy. This confirms that reconstructing features preserves biological signal, while spatial regularization keeps tissue regions smooth and connected. While simpler models like a single-layer encoder or linear fusion perform reasonably on uniform tissue layers, they struggle on more heterogeneous tissues. We selected the Full Model as our default setting because it achieves the highest overall accuracy and provides the most reliable clustering across both multi-omics platforms.
 
 ---
 
-### 3.1.2 Hyperparameter Sensitivity Analysis
+## 3.2 Hyperparameter Sensitivity Analysis
 
-To examine model stability across different parameter settings, we evaluated DualGate-DEC across three key hyperparameters: the spatial regularization weight ($\gamma$), the number of neighbors ($k$), and the Potts consensus weight ($\lambda$) on Human Lymph Node D1 and Mouse Brain E18_S1 (**Fig. 2**). Complete sensitivity results and performance tables across all six benchmark datasets are provided in the Supplementary data (Supplementary Tables S7–S10).
+To examine model stability across different parameter settings, we evaluated DualGate-DEC across three key hyperparameters: the spatial regularization weight ($\gamma$), the number of neighbors ($k$), and the Potts consensus weight ($\lambda_{\text{spatial}}$) on Human Lymph Node D1 and Mouse Brain E18_S1 (**Fig. 2**). Complete sensitivity results and performance tables across all six benchmark datasets are provided in **Supplementary Note 2 (Supplementary Tables S9–S12)**.
 
-Fig. 2. Hyperparameter sensitivity analysis of DualGate-DEC across three key parameters on (**a**) 10x Human Lymph Node D1 and (**b**) Mouse Embryo Brain E18_S1.
+**Fig. 2. Hyperparameter sensitivity analysis of DualGate-DEC across three key parameters on (a) 10x Human Lymph Node D1 and (b) Mouse Embryo Brain E18_S1.**
 
-We selected the default parameter set ($k=15$, $\gamma=10.0$, and $\lambda=0.15$) because it provides the best balance between noise reduction and boundary sharpness across both datasets. Lower values do not provide enough spatial smoothing, leaving noisy domain boundaries, while excessively high values risk over-smoothing transitions between adjacent tissue regions. These default values ensure reliable and consistent domain identification across both lymphoid tissues and embryonic brain sections without requiring manual tuning for each dataset.
+We selected the default parameter set ($k=15$, $\gamma=10.0$, and $\lambda_{\text{spatial}}=0.15$) because it provides the best balance between noise reduction and boundary sharpness across both datasets. Lower values do not provide enough spatial smoothing, leaving noisy domain boundaries, while excessively high values risk over-smoothing transitions between adjacent tissue regions. These default values ensure reliable and consistent domain identification across both lymphoid tissues and embryonic brain sections without requiring manual tuning for each dataset.

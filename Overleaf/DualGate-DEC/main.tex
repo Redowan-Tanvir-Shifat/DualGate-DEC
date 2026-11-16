@@ -1,0 +1,104 @@
+%%
+%% DualGate-DEC Manuscript
+%% Template: Oxford University Press (oup-authoring-template)
+%% Target Journal: Bioinformatics Advances
+%%
+
+\documentclass[namedate,webpdf,modern,large]{oup-authoring-template}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{placeins}
+
+% Allow two-column top floats to fit cleanly near their first mention
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\setcounter{dbltopnumber}{2}
+
+% Make BibTeX \doi{...} links clickable in References
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+
+%\onecolumn % Uncomment for one-column layout
+%\usepackage[mathlines, switch]{lineno} % Uncomment for line numbers
+
+\graphicspath{{figures/}{Fig/}}
+\newcommand{\societylogo}{}
+
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%
+\newtheorem{proposition}[theorem]{Proposition}%
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}
+
+\begin{document}
+
+\journaltitle{Bioinformatics Advances}
+\DOI{DOI added during production}
+\copyrightyear{2026}
+\pubyear{2026}
+\vol{XX}
+\issue{X}
+\access{Published: Date added during production}
+\appnotes{Original Paper}
+
+\firstpage{1}
+
+%\subtitle{Subject Section}
+
+\title[DualGate-DEC]{DualGate-DEC: spot-adaptive gating with deep embedding clustering for spatial multi-omics integration and domain identification}
+
+\author[1,$\ast$]{First Author\ORCID{0000-0000-0000-0000}}
+\author[2]{Second Author}
+\author[3]{Third Author}
+\author[4]{Fourth Author}
+\author[5]{Fifth Author}
+
+\address[1]{\orgdiv{Department of Computer Science and Engineering}, \orgname{United International University}, \postcode{1212}, \state{Dhaka}, \country{Bangladesh}}
+\address[2]{\orgdiv{Department of Computer Science and Engineering}, \orgname{United International University}, \postcode{1212}, \state{Dhaka}, \country{Bangladesh}}
+\address[3]{\orgdiv{Department of Computer Science and Engineering}, \orgname{United International University},  \postcode{1212}, \state{Dhaka}, \country{Bangladesh}}
+\address[4]{\orgdiv{Department of Computer Science and Engineering}, \orgname{United International University},  \postcode{1212}, \state{Dhaka}, \country{Bangladesh}}
+\address[5]{\orgdiv{Department of Computer Science and Engineering}, \orgname{United International University},  \postcode{1212}, \state{Dhaka}, \country{Bangladesh}}
+
+\corresp[$\ast$]{Corresponding author. \href{mailto:author@institution.edu}{author@institution.edu}}
+
+\received{Date}{0}{Year}
+\revised{Date}{0}{Year}
+\accepted{Date}{0}{Year}
+
+%\editor{Associate Editor: Name}
+
+%% Abstract (must appear before \maketitle)
+\input{sections/00_abstract}
+
+\keywords{Spatial multi-omics, Deep embedded clustering, Dual-gate fusion, Bioinformatics}
+
+\maketitle
+
+%% Main Chapters (Numbered)
+\input{sections/01_introduction}
+\input{sections/02_materials_and_methods}
+\input{sections/03_result_analysis}
+\input{sections/04_discussion_and_conclusion}
+
+%% Back Matter (Unnumbered)
+\input{sections/05_author_contributions}
+\input{sections/06_supplementary_material}
+\input{sections/07_conflicts_of_interest}
+\input{sections/08_funding}
+\input{sections/09_data_availability}
+
+%% References (Author-Year format for Bioinformatics Advances)
+\FloatBarrier
+\bibliographystyle{oup-abbrvnat}
+\bibliography{reference}
+
+%% Supplementary Data
+\input{sections/10_supplementary_data}
+
+\end{document}
+
