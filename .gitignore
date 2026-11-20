@@ -58,3 +58,17 @@ Thumbs.db
 # Large data and AnnData output files
 *.h5ad
 
+# Local-only research archive folders (kept on disk, excluded from GitHub repo)
+All_Res/
+ASTRA/
+ASTRA_Almost_Final/
+DualGate_DEC/
+For the ablation study/
+Overleaf/
+Paper writing Drafts/
+Research_Papers/
+Results/
+scratch/
+sample_arise_methods.py
+
+
