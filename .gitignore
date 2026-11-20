@@ -1,13 +1,16 @@
-# Virtual Environment
+# Virtual Environments
 .venv/
 venv/
 env/
 ENV/
 
-# Data folder
+# Raw Datasets & Runtime Output Archives
 data/
+DualGate_DEC_outputs/
+*.h5ad
+*.zip
 
-# Python
+# Python Bytecode & Packaging
 __pycache__/
 *.py[cod]
 *$py.class
@@ -29,46 +32,35 @@ wheels/
 .installed.cfg
 *.egg
 
-# IDE
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE & OS Files
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Jupyter Notebook
-.ipynb_checkpoints/
-*.ipynb_checkpoints
-
-# Environment variables
-.env
-.env.local
-
-# Logs
-*.log
-
-# MacOS
 .AppleDouble
 .LSOverride
 
-# Large data and AnnData output files
-*.h5ad
+# Environment Variables & Logs
+.env
+.env.local
+*.log
 
-# Local-only research archive folders (kept on disk, excluded from GitHub repo)
-All_Res/
-ASTRA/
-ASTRA_Almost_Final/
-DualGate_DEC/
-For the ablation study/
-Overleaf/
-Paper writing Drafts/
-Research_Papers/
-Results/
-scratch/
-sample_arise_methods.py
-
-
+# Local-Only Research Archive Folders (root-only via leading /, kept locally on disk)
+/All_Res/
+/ASTRA/
+/ASTRA_Almost_Final/
+/DualGate_DEC/
+/For the ablation study/
+/Overleaf/
+/Paper writing Drafts/
+/Research_Papers/
+/Results/
+/scratch/
+/sample_arise_methods.py

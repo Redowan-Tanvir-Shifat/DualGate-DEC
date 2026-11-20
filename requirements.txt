@@ -1,17 +1,31 @@
-numpy>=1.21.0
-pandas>=1.3.0
-scipy>=1.7.0
-scikit-learn>=0.24.0
-matplotlib>=3.4.0
-scanpy>=1.9.0
-anndata>=0.8.0
-torch>=1.10.0
-torch-geometric>=2.0.0
-networkx>=2.6.0
-gudhi>=3.4.1
-cmcrameri>=1.4
-umap-learn>=0.5.0
-python-igraph>=0.10.0
-leidenalg>=0.8.0
-seaborn>=0.11.0
-h5py>=3.0.0
+# DualGate-DEC Core Dependencies
+# Python >= 3.10 recommended (GPU / CUDA strongly recommended for PyTorch)
+
+# Deep Learning & Graph Neural Networks
+torch>=2.0.0
+torch-geometric>=2.3.0
+
+# Spatial Multi-Omics & Single-Cell Preprocessing
+scanpy>=1.9.0,<1.13.0
+anndata>=0.9.0
+scikit-misc>=0.3.0
+h5py>=3.8.0
+umap-learn>=0.5.3
+
+# Scientific Computing, Clustering & Spatial Metrics (ARI, NMI, AMI, Sil, DBI, Moran's I, PAS, CHAOS)
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+
+# Publication Visualization (300 DPI PNG & Vector PDF)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Automated Dataset Download & Notebook Runtime
+gdown>=5.1.0
+ipython>=8.0.0
+jupyter>=1.0.0
+
+# Optional: R-mclust Clustering Bridge (only needed if TOOL='mclust'; also requires R package 'mclust')
+rpy2>=3.5.0
