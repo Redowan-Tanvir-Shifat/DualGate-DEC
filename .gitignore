@@ -6,7 +6,7 @@ ENV/
 
 # Raw Datasets & Runtime Output Archives
 data/
-DualGate_DEC_outputs/
+/DualGate_DEC_outputs/
 *.h5ad
 *.zip
 
