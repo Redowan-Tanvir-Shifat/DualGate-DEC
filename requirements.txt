@@ -1,4 +1,4 @@
-# DualGate-DEC Core Dependencies
+# DualGate-DEC Core Dependencies 
 # Python >= 3.10 recommended (GPU / CUDA strongly recommended for PyTorch)
 
 # Deep Learning & Graph Neural Networks
