@@ -6,6 +6,7 @@ ENV/
 
 # Raw Datasets & Runtime Output Archives
 data/
+Datasets/
 /DualGate_DEC_outputs/
 *.h5ad
 *.zip
@@ -53,14 +54,10 @@ Thumbs.db
 *.log
 
 # Local-Only Research Archive Folders (root-only via leading /, kept locally on disk)
-/All_Res/
-/ASTRA/
-/ASTRA_Almost_Final/
-/DualGate_DEC/
-/For the ablation study/
+/New-Models/
 /Overleaf/
-/Paper writing Drafts/
 /Research_Papers/
-/Results/
+/Resources_DualGate-DEC/
 /scratch/
-/sample_arise_methods.py
+/Submission_Documents/
+/Z_CV/
